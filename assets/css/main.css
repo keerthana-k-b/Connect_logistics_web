@@ -17,6 +17,7 @@
   --color-primary-fixed: #fde8db;
   
   --color-charcoal: #1F2937;
+  --color-charcoal-deep: #0F172A;
   --color-warm-slate: #475569;
 
   /* Neutral Surface Palette */
@@ -29,6 +30,7 @@
   --color-surface-container-low: #F4F5F7;
   --color-surface-container: #E5E7EB;
   --color-surface-container-high: #D1D5DB;
+  --color-surface-alt: #F8F7F4;
 
   /* Borders & Outlines */
   --color-border-light: #E5E7EB;
@@ -57,6 +59,12 @@
   --radius-lg: 0.75rem;
   --radius-xl: 1.0rem;
   --radius-full: 9999px;
+
+  /* Navbar */
+  --navbar-bg-top: rgba(15, 23, 42, 0.82);
+  --navbar-bg-scrolled: rgba(15, 23, 42, 0.96);
+  --navbar-height: 80px;
+  --navbar-height-shrunk: 64px;
 }
 
 /* Accessibility Skip Link (Hidden until focused) */
@@ -126,21 +134,21 @@ section[id] {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Typography Scale */
+/* Typography Scale — Upgraded contrast ratios */
 .font-headline-xl {
   font-family: var(--font-heading);
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .font-headline-lg {
   font-family: var(--font-heading);
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .font-headline-md {
@@ -148,6 +156,7 @@ section[id] {
   font-size: 24px;
   font-weight: 700;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .font-body-lg {
@@ -176,7 +185,7 @@ section[id] {
   font-size: 14px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .font-label-sm {
@@ -184,25 +193,70 @@ section[id] {
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* Reusable Image Text Overlay System (WCAG AA Contrast Guarantee) */
+/* ==========================================================================
+   REUSABLE IMAGE TEXT OVERLAY SYSTEM
+   WCAG AA Guarantee: all text on images MUST use one of these overlays.
+   Covers: hero sections, service/industry page heroes, banner sections,
+   and any card where text is positioned over an image.
+   ========================================================================== */
+
+/* Primary: left-to-right gradient — hero sections with left-aligned text */
 .img-text-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.70) 55%, rgba(15, 23, 42, 0.25) 100%);
+  background: linear-gradient(
+    to right,
+    rgba(10, 14, 27, 0.96) 0%,
+    rgba(10, 14, 27, 0.72) 50%,
+    rgba(10, 14, 27, 0.20) 100%
+  );
   pointer-events: none;
   z-index: 1;
 }
 
+/* Vertical: bottom-to-top — banner sections with centered text */
 .img-text-overlay-vertical {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.65) 60%, rgba(15, 23, 42, 0.20) 100%);
+  background: linear-gradient(
+    to top,
+    rgba(10, 14, 27, 0.97) 0%,
+    rgba(10, 14, 27, 0.75) 50%,
+    rgba(10, 14, 27, 0.35) 100%
+  );
   pointer-events: none;
   z-index: 1;
+}
+
+/* Center: radial-like gradient for centered-text hero pages */
+.img-text-overlay-center {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(10, 14, 27, 0.92) 0%,
+    rgba(10, 14, 27, 0.70) 55%,
+    rgba(10, 14, 27, 0.35) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Section background alternation rhythm */
+.section-bg-default {
+  background-color: var(--color-background);
+}
+
+.section-bg-alt {
+  background-color: var(--color-surface-alt);
+}
+
+.section-bg-surface {
+  background-color: var(--color-surface-container-low);
 }
 
 /* Accessibility: Reduced Motion Fallback */
