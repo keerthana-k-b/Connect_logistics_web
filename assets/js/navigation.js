@@ -1,5 +1,5 @@
 /**
- * CONNECT LOGISTICS — NAVIGATION & MEGA MENU MODULE (navigation.js)
+ * CONNECT LOGISTICS — ONE-PAGE SMOOTH-SCROLL NAVIGATION MODULE (navigation.js)
  */
 
 function initNavigation() {
@@ -7,54 +7,14 @@ function initNavigation() {
   if (header) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 20) {
-        header.classList.add('shadow-md');
+        header.classList.add('shadow-md', 'py-1');
       } else {
-        header.classList.remove('shadow-md');
+        header.classList.remove('shadow-md', 'py-1');
       }
     });
   }
 
-  // Active link highlighter based on current URL
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  const navLinks = document.querySelectorAll('header nav a, #mobile-menu a');
-  
-  navLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    if (!href) return;
-    const linkPath = href.split('/').pop();
-    
-    // Check if sub-service page -> Services remains active
-    const isServiceSubpage = window.location.pathname.includes('/services/') && linkPath === 'services.html';
-    
-    if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html') || isServiceSubpage) {
-      link.classList.add('font-bold', 'text-primary');
-      if (link.classList.contains('font-body-md')) {
-        link.classList.add('border-b-2', 'border-primary');
-      }
-    }
-  });
-
-  // Touch / Keyboard Toggle Support for Mega Menu
-  const megaMenuParent = document.querySelector('.has-mega-menu');
-  if (megaMenuParent) {
-    const trigger = megaMenuParent.querySelector('a');
-    if (trigger) {
-      trigger.addEventListener('click', (e) => {
-        if (window.innerWidth < 992 || 'ontouchstart' in window) {
-          e.preventDefault();
-          megaMenuParent.classList.toggle('is-open');
-        }
-      });
-    }
-
-    document.addEventListener('click', (e) => {
-      if (!megaMenuParent.contains(e.target)) {
-        megaMenuParent.classList.remove('is-open');
-      }
-    });
-  }
-
-  // Mobile Menu Drawer Toggle
+  // Mobile Drawer Toggle
   const mobileBtn = document.getElementById('mobile-menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   if (mobileBtn && mobileMenu) {
@@ -65,11 +25,53 @@ function initNavigation() {
       mobileMenu.classList.toggle('hidden');
     });
 
+    // Auto-close mobile menu on tapping any nav link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
     document.addEventListener('click', (e) => {
       if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
         mobileMenu.classList.add('hidden');
         mobileBtn.setAttribute('aria-expanded', 'false');
       }
     });
+  }
+
+  // Scroll Spy Active Link Highlighter (IntersectionObserver)
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('header nav a[href^="#"], #mobile-menu a[href^="#"]');
+
+  if (sections.length > 0 && 'IntersectionObserver' in window) {
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === `#${id}`) {
+              link.classList.add('font-bold', 'text-primary');
+              if (link.classList.contains('font-body-md')) {
+                link.classList.add('border-b-2', 'border-primary');
+              }
+            } else {
+              link.classList.remove('font-bold', 'border-b-2', 'border-primary');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
   }
 }

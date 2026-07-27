@@ -1,43 +1,39 @@
 /* ==========================================================================
-   CONNECT LOGISTICS DUBAI — CENTRAL DESIGN TOKENS & STYLES (main.css)
+   CONNECT LOGISTICS — CENTRAL DESIGN TOKENS & STYLES (main.css)
+   Palette: Copper Accent (#C96A2B), Deep Charcoal (#1F2937), Warm Slate (#475569)
+   Navigation: One-Page Smooth-Scroll with 90px Scroll Margin Offset
    ========================================================================== */
 
 /* Font Imports */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
 
 :root {
-  /* Brand Colors */
-  --color-primary: #004ccd;
+  /* Brand Palette (Copper Accent + Deep Charcoal + Warm Slate) */
+  --color-primary: #C96A2B;
+  --color-primary-hover: #B85000;
   --color-on-primary: #ffffff;
-  --color-primary-container: #0f62fe;
-  --color-on-primary-container: #f3f3ff;
-  --color-primary-fixed: #dbe1ff;
-  --color-on-primary-fixed: #00174c;
-  --color-primary-fixed-dim: #b4c5ff;
-  --color-surface-tint: #0052dd;
-  --color-ocean-blue: #1E3A8A;
-  --color-success-green: #16A34A;
+  --color-primary-container: #C96A2B;
+  --color-on-primary-container: #ffffff;
+  --color-primary-fixed: #fde8db;
+  
+  --color-charcoal: #1F2937;
+  --color-warm-slate: #475569;
 
   /* Neutral Surface Palette */
-  --color-background: #f7f9fb;
-  --color-on-background: #191c1e;
-  --color-surface: #f7f9fb;
-  --color-on-surface: #191c1e;
-  --color-on-surface-variant: #424656;
-  --color-surface-bright: #f7f9fb;
-  --color-surface-dim: #d8dadc;
+  --color-background: #FAFAF8;
+  --color-on-background: #1F2937;
+  --color-surface: #F4F5F7;
+  --color-on-surface: #1E293B;
+  --color-on-surface-variant: #475569;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f2f4f6;
-  --color-surface-container: #eceef0;
-  --color-surface-container-high: #e6e8ea;
-  --color-surface-container-highest: #e0e3e5;
-  --color-surface-variant: #e0e3e5;
-  --color-surface-alt: #F1F5F9;
+  --color-surface-container-low: #F4F5F7;
+  --color-surface-container: #E5E7EB;
+  --color-surface-container-high: #D1D5DB;
 
   /* Borders & Outlines */
-  --color-border-light: #E2E8F0;
-  --color-outline: #737687;
-  --color-outline-variant: #c3c6d8;
+  --color-border-light: #E5E7EB;
+  --color-outline: #94A3B8;
+  --color-outline-variant: #CBD5E1;
   --color-text-secondary: #475569;
 
   /* Typography Families */
@@ -57,13 +53,32 @@
   /* Border Radii */
   --radius-sm: 0.25rem;
   --radius-default: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.0rem;
-  --radius-xl: 1.5rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.0rem;
   --radius-full: 9999px;
 }
 
-/* Base Resets */
+/* Accessibility Skip Link (Hidden until focused) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  z-index: 1000;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Base Resets & One-Page Smooth-Scroll */
 *,
 *::before,
 *::after {
@@ -74,7 +89,9 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
   font-size: 16px;
+  overflow-x: hidden;
 }
 
 body {
@@ -84,6 +101,12 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Section Smooth-Scroll Offset */
+section[id] {
+  scroll-margin-top: 90px;
 }
 
 /* Material Symbols Utility */
@@ -103,7 +126,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Typography Classes */
+/* Typography Scale */
 .font-headline-xl {
   font-family: var(--font-heading);
   font-size: 48px;
