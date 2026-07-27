@@ -1,0 +1,73 @@
+/* ==========================================================================
+   CONNECT LOGISTICS DUBAI — UTILITY STYLES (utilities.css)
+   ========================================================================== */
+
+/* Layout Containers */
+.container-max {
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.px-desktop {
+  padding-left: var(--spacing-margin-desktop);
+  padding-right: var(--spacing-margin-desktop);
+}
+
+.px-mobile {
+  padding-left: var(--spacing-margin-mobile);
+  padding-right: var(--spacing-margin-mobile);
+}
+
+/* Glassmorphism & Elevation */
+.nav-glass {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.shadow-enterprise {
+  box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.shadow-enterprise-hover:hover {
+  box-shadow: 0px 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.form-shadow {
+  box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+/* Scroll Reveal Initial State */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Color Helper Utilities */
+.bg-surface-low {
+  background-color: var(--color-surface-container-low);
+}
+
+.bg-surface-lowest {
+  background-color: var(--color-surface-container-lowest);
+}
+
+.text-primary-brand {
+  color: var(--color-primary);
+}
+
+.text-secondary-brand {
+  color: var(--color-text-secondary);
+}
+
+.border-light-brand {
+  border-color: var(--color-border-light);
+}

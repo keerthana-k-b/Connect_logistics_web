@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shipment Tracking Portal | Connect Logistics</title>
+<meta content="Track your shipment, container, AWB, or bill of lading in real-time with Connect Logistics Control Tower." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://your-domain.com/tracking.html" rel="canonical"/>
+
+<!-- Favicon Infrastructure -->
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="android-chrome-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="android-chrome-512.png" rel="icon" sizes="512x512" type="image/png"/>
+<link href="site.webmanifest" rel="manifest"/>
+<meta content="#004ccd" name="theme-color"/>
+
+<!-- Open Graph & Twitter -->
+<meta content="Shipment Tracking Portal | Connect Logistics" property="og:title"/>
+<meta content="Real-time multi-modal shipment telemetry and status tracking." property="og:description"/>
+<meta content="https://your-domain.com/tracking.html" property="og:url"/>
+<meta content="https://your-domain.com/assets/images/hero/tracking-hero.webp" property="og:image"/>
+<meta content="Connect Logistics" property="og:site_name"/>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="assets/css/main.css" rel="stylesheet"/>
+<link href="assets/css/components.css" rel="stylesheet"/>
+<link href="assets/css/utilities.css" rel="stylesheet"/>
+<link href="assets/css/responsive.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Top Utility Bar -->
+<div class="bg-on-background text-on-primary-container py-2 hidden md:block border-b border-white/10">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center text-label-sm font-label-sm">
+<div class="flex gap-6">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">call</span> +971 4 123 4567</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">mail</span> info@connectlogistics.ae</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span> Mon-Sat: 08:00 - 18:00 GST</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">location_on</span> Dubai, UAE</span>
+</div>
+<div class="flex gap-4 items-center">
+<a class="hover:text-primary transition-colors" href="global-network.html">Global Network</a>
+<a class="hover:text-primary transition-colors" href="about.html">About Us</a>
+<a class="btn-primary py-1 px-3 text-xs" href="request-quote.html">Get a Quote</a>
+</div>
+</div>
+</div>
+
+<!-- Header Navigation -->
+<header class="header-sticky">
+<nav aria-label="Main Navigation" class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="flex items-center gap-10">
+<a class="flex items-center gap-2" href="index.html">
+<img alt="Connect Logistics Logo" class="h-10 w-auto" height="40" src="assets/images/logos/connect-logistics-logo.svg" width="180"/>
+</a>
+<div class="hidden lg:flex items-center gap-8">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="about.html">About</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="services.html">Services</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="industries.html">Industries</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="global-network.html">Network</a>
+<a class="font-body-md text-primary font-bold border-b-2 border-primary py-2" href="tracking.html">Tracking</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Contact</a>
+</div>
+</div>
+<button class="btn-primary hidden sm:inline-flex" onclick="window.location.href='request-quote.html'">Request Quote</button>
+</nav>
+</header>
+
+<main id="main-content" class="max-w-container-max mx-auto px-margin-desktop py-16 space-y-12">
+<div class="max-w-3xl mx-auto text-center">
+<span class="text-primary font-label-sm uppercase tracking-widest block mb-2">Control Tower Telemetry</span>
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-4">Multimodal Shipment Tracking</h1>
+<p class="font-body-lg text-on-surface-variant">Enter your Shipment Number, Container ID, Air Waybill (AWB), Bill of Lading (BL), or Reference Number.</p>
+</div>
+
+<!-- Tracking Input Card -->
+<div class="card-enterprise p-8 max-w-3xl mx-auto shadow-xl">
+<div class="flex flex-col sm:flex-row gap-4 mb-6">
+<input class="form-input flex-1" placeholder="e.g. CN-8829-X, AWB-98214, or MEDU901284" type="text"/>
+<button class="btn-primary px-8 py-3 justify-center btn-track">Track Cargo</button>
+</div>
+<div class="flex flex-wrap justify-between text-label-sm text-text-secondary pt-4 border-t border-border-light">
+<span>Supported Format: AWB, Container, Bill of Lading, FTL Trailer ID</span>
+<span class="text-primary font-bold">24/7 Satellite Telemetry</span>
+</div>
+</div>
+
+<!-- Interactive Shipment Timeline Demo -->
+<div class="card-enterprise p-8 max-w-4xl mx-auto space-y-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-6 gap-4">
+<div>
+<span class="text-xs text-primary font-bold uppercase tracking-widest">Tracking Reference: CN-8829-X</span>
+<h2 class="font-headline-md text-headline-md text-on-background">In Transit — Dubai Air Cargo Center</h2>
+<p class="font-body-sm text-on-surface-variant">Origin: Frankfurt (FRA) → Destination: Dubai (DXB)</p>
+</div>
+<div class="bg-emerald-100 text-emerald-800 font-label-md px-4 py-2 rounded-full border border-emerald-300">
+            On Schedule • ETA: Today, 18:30 GST
+          </div>
+</div>
+
+<!-- Progress Steps Timeline -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0">✓</div>
+<div>
+<p class="font-bold text-sm">Cargo Accepted</p>
+<p class="text-xs text-on-surface-variant">Frankfurt FRA Airport</p>
+<p class="text-[11px] text-outline">Yesterday, 14:00 GMT</p>
+</div>
+</div>
+
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0">✓</div>
+<div>
+<p class="font-bold text-sm">Departed Hub</p>
+<p class="text-xs text-on-surface-variant">Flight CL-902 Air Freight</p>
+<p class="text-[11px] text-outline">Today, 02:15 GMT</p>
+</div>
+</div>
+
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0">3</div>
+<div>
+<p class="font-bold text-sm text-primary">Customs Clearance</p>
+<p class="text-xs text-on-surface-variant">Dubai Mirsal II Clearing</p>
+<p class="text-[11px] text-primary">In Progress</p>
+</div>
+</div>
+
+<div class="flex items-start gap-4 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-xs shrink-0">4</div>
+<div>
+<p class="font-bold text-sm">Final Delivery</p>
+<p class="text-xs text-on-surface-variant">Dubai Free Zone Warehouse</p>
+<p class="text-[11px] text-outline">Pending</p>
+</div>
+</div>
+</div>
+
+<div class="p-4 bg-surface-container-low rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-sm text-on-surface-variant">Need assistance with your consignment declaration or customs holds?</p>
+<a class="btn-secondary py-2 px-4 text-xs" href="contact.html">Contact Support Team</a>
+</div>
+</div>
+</main>
+
+<!-- FLOATING ACTION BUTTONS -->
+<div class="floating-actions">
+<button aria-label="Back to Top" class="floating-btn back-to-top" id="back-to-top">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<a aria-label="Call Logistics Team" class="floating-btn floating-call" href="tel:+97141234567">
+<span class="material-symbols-outlined">call</span>
+</a>
+<a aria-label="Chat on WhatsApp" class="floating-btn floating-whatsapp" href="https://wa.me/97141234567" target="_blank">
+<span class="material-symbols-outlined">chat</span>
+</a>
+</div>
+
+<!-- UNIFORM FOOTER -->
+<footer class="footer-enterprise">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<img alt="Connect Logistics Logo" class="h-10 w-auto mb-4" height="40" src="assets/images/logos/connect-logistics-white.svg" width="180"/>
+<p class="font-body-sm text-surface-variant">Global headquarters in Dubai, connecting vital economic centers across six continents.</p>
+</div>
+<div>
+<h4 class="font-label-md text-white uppercase tracking-widest mb-4">Services</h4>
+<ul class="space-y-2 font-body-sm">
+<li><a class="hover:text-white transition-colors" href="services/air-freight.html">Air Freight</a></li>
+<li><a class="hover:text-white transition-colors" href="services/ocean-freight.html">Ocean Cargo</a></li>
+<li><a class="hover:text-white transition-colors" href="services/road-freight.html">Road Freight</a></li>
+<li><a class="hover:text-white transition-colors" href="services/warehousing.html">Warehousing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-white uppercase tracking-widest mb-4">Company</h4>
+<ul class="space-y-2 font-body-sm">
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="global-network.html">Global Network</a></li>
+<li><a class="hover:text-white transition-colors" href="industries.html">Industries</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-white uppercase tracking-widest mb-4">Contact</h4>
+<p class="font-body-sm">Dubai HQ, UAE</p>
+<p class="font-body-sm">+971 4 123 4567</p>
+<p class="font-body-sm">info@connectlogistics.ae</p>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-6 border-t border-outline-variant/20 text-center font-body-sm text-surface-variant">
+<p>© 2026 Connect Logistics. All rights reserved.</p>
+</div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/tracking.js"></script>
+</body>
+</html>

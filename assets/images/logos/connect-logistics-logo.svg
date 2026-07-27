@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" width="260" height="48">
+  <g transform="translate(0, 2)">
+    <!-- Logomark Emblem -->
+    <rect width="44" height="44" rx="10" fill="#004ccd"/>
+    <path d="M14 14 H30 V20 H20 V28 H30 V34 H14 Z" fill="#ffffff"/>
+    <circle cx="30" cy="14" r="3" fill="#60a5fa"/>
+    <circle cx="14" cy="34" r="3" fill="#60a5fa"/>
+    <!-- Company Name Text -->
+    <text x="56" y="30" font-family="'Manrope', -apple-system, sans-serif" font-weight="800" font-size="22" fill="#004ccd" letter-spacing="-0.02em">Connect Logistics</text>
+  </g>
+</svg>

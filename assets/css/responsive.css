@@ -1,0 +1,48 @@
+/* ==========================================================================
+   CONNECT LOGISTICS DUBAI — RESPONSIVE OVERRIDES (responsive.css)
+   ========================================================================== */
+
+/* Mobile Devices (Up to 767px) */
+@media (max-width: 767px) {
+  .px-desktop {
+    padding-left: var(--spacing-margin-mobile);
+    padding-right: var(--spacing-margin-mobile);
+  }
+
+  .font-headline-xl {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+
+  .font-headline-lg {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .header-sticky {
+    height: 64px;
+  }
+
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Tablet Devices (768px - 1279px) */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .px-desktop {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .font-headline-xl {
+    font-size: 40px;
+  }
+}
+
+/* Desktop Devices (1280px+) */
+@media (min-width: 1280px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}

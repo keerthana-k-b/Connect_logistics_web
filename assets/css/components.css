@@ -1,0 +1,309 @@
+/* ==========================================================================
+   CONNECT LOGISTICS — COMPONENT STYLES (components.css)
+   ========================================================================== */
+
+/* Top Utility Bar */
+.top-bar-utility {
+  background-color: #111827;
+  color: #cbd5e1;
+  font-size: 13px;
+  border-b: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Header & Sticky Navigation Bar */
+.header-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: var(--color-surface-container-lowest);
+  height: 80px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease-in-out;
+}
+
+/* Logo Area Styling */
+.logo-container {
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+
+.logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Mega Menu Dropdown */
+.has-mega-menu {
+  position: relative;
+}
+
+.mega-menu-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  width: 760px;
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  box-shadow: 0px 20px 50px rgba(15, 23, 42, 0.15);
+  border: 1px solid var(--color-border-light);
+  padding: 28px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 100;
+}
+
+.has-mega-menu:hover .mega-menu-dropdown,
+.has-mega-menu:focus-within .mega-menu-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-menu-column h4 {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--color-primary-fixed);
+  padding-bottom: 4px;
+  display: inline-block;
+}
+
+.mega-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-on-surface);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.mega-menu-item:hover {
+  background-color: var(--color-surface-container-low);
+  color: var(--color-primary);
+}
+
+/* Button System */
+.btn-primary {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0px 4px 16px rgba(15, 23, 42, 0.06);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary);
+  box-shadow: 0px 8px 24px rgba(15, 23, 42, 0.12);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary-fixed);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 14px 28px;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Card System & Hover Elevation */
+.card-enterprise {
+  position: relative;
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--color-border-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.card-enterprise:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 14px 36px rgba(15, 23, 42, 0.1);
+  border-color: rgba(0, 76, 205, 0.2);
+}
+
+.stat-card {
+  padding: 28px;
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: 0px 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+/* Form Controls & Stepper */
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border-light);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-on-surface);
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 76, 205, 0.15);
+}
+
+.stepper-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: all 0.3s ease-in-out;
+}
+
+.stepper-circle.active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.stepper-circle.inactive {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+  border: 2px solid var(--color-outline-variant);
+}
+
+/* Floating Action Bar (WhatsApp, Call, Back to Top) */
+.floating-actions {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 90;
+}
+
+.floating-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease-in-out;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.floating-btn:hover {
+  transform: scale(1.08);
+}
+
+.floating-whatsapp {
+  background-color: #25D366;
+}
+
+.floating-call {
+  background-color: var(--color-primary);
+}
+
+.back-to-top {
+  background-color: var(--color-on-background);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.back-to-top.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Accordion Component */
+.faq-accordion summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.faq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion[open] .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-icon {
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Footer Component */
+.footer-enterprise {
+  background-color: var(--color-on-background);
+  color: var(--color-surface-variant);
+  border-top: 1px solid var(--color-outline-variant);
+}

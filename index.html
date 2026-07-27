@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Connect Logistics | Global Enterprise Freight & Supply Chain Solutions</title>
+<meta content="Connect Logistics delivers end-to-end air freight, ocean cargo, road transport, warehousing, customs clearance, and 4PL control tower solutions." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://your-domain.com/index.html" rel="canonical"/>
+
+<!-- Favicon Infrastructure -->
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="android-chrome-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="android-chrome-512.png" rel="icon" sizes="512x512" type="image/png"/>
+<link href="site.webmanifest" rel="manifest"/>
+<meta content="#004ccd" name="theme-color"/>
+
+<!-- Open Graph & Twitter Meta -->
+<meta content="Connect Logistics | Global Enterprise Freight" property="og:title"/>
+<meta content="End-to-end global supply chain management, freight forwarding, and 4PL control tower solutions." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://your-domain.com/index.html" property="og:url"/>
+<meta content="https://your-domain.com/assets/images/hero/home-hero.webp" property="og:image"/>
+<meta content="Connect Logistics" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+
+<!-- Central Design Tokens & Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="assets/css/main.css" rel="stylesheet"/>
+<link href="assets/css/components.css" rel="stylesheet"/>
+<link href="assets/css/utilities.css" rel="stylesheet"/>
+<link href="assets/css/responsive.css" rel="stylesheet"/>
+
+<!-- Schema JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LogisticsService",
+  "name": "Connect Logistics",
+  "url": "https://your-domain.com",
+  "logo": "https://your-domain.com/assets/images/logos/connect-logistics-logo.svg",
+  "telephone": "+971-4-123-4567",
+  "email": "info@connectlogistics.ae",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Sheikh Zayed Road, Logistics Tower 18",
+    "addressLocality": "Dubai",
+    "addressCountry": "AE"
+  }
+}
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- Accessibility Skip Link -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Top Utility Bar (EXACT STRUCTURE REQUIRED BY PROMPT) -->
+<div class="top-bar-utility py-2 hidden md:block">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center text-label-sm font-label-sm">
+<div class="flex gap-6 items-center">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-primary">call</span> Phone: +971 4 123 4567</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-primary">mail</span> Email: info@connectlogistics.ae</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> Mon-Sat: 08:00 - 18:00 GST</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-primary">location_on</span> Dubai, UAE</span>
+</div>
+<div class="flex gap-4 items-center">
+<a aria-label="LinkedIn Profile" class="hover:text-primary transition-colors flex items-center gap-1" href="https://linkedin.com" target="_blank"><span class="material-symbols-outlined text-[15px]">share</span> LinkedIn</a>
+<a class="btn-primary py-1 px-3 text-xs" href="request-quote.html">Request Quote</a>
+</div>
+</div>
+</div>
+
+<!-- Header Navigation (EXACT STRUCTURE REQUIRED BY PROMPT) -->
+<header class="header-sticky">
+<nav aria-label="Main Navigation" class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Left: Logo + Brand Name -->
+<div class="logo-container">
+<a class="flex items-center gap-2" href="index.html">
+<img alt="Connect Logistics Logo" class="logo-img" height="48" src="assets/images/logos/connect-logistics-logo.svg" width="260"/>
+</a>
+</div>
+
+<!-- Center: Desktop Navigation Links & Mega Menu -->
+<div class="hidden lg:flex items-center gap-8">
+<a class="font-body-md text-primary font-bold border-b-2 border-primary py-2" href="index.html">Home</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="about.html">About</a>
+
+<!-- Mega Menu Dropdown -->
+<div class="has-mega-menu py-2">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="services.html">
+            Services <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</a>
+<div class="mega-menu-dropdown grid grid-cols-3 gap-6">
+<div class="mega-menu-column">
+<h4>Freight Services</h4>
+<a class="mega-menu-item" href="services/air-freight.html">
+<span class="material-symbols-outlined text-primary">flight</span>
+<div>
+<p class="font-bold text-sm">Air Freight</p>
+<p class="text-xs text-on-surface-variant">Express air & charter solutions</p>
+</div>
+</a>
+<a class="mega-menu-item" href="services/ocean-freight.html">
+<span class="material-symbols-outlined text-primary">directions_boat</span>
+<div>
+<p class="font-bold text-sm">Ocean Freight</p>
+<p class="text-xs text-on-surface-variant">FCL/LCL global maritime lanes</p>
+</div>
+</a>
+<a class="mega-menu-item" href="services/road-freight.html">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<div>
+<p class="font-bold text-sm">Road Freight</p>
+<p class="text-xs text-on-surface-variant">GCC cross-border trucking</p>
+</div>
+</a>
+</div>
+<div class="mega-menu-column">
+<h4>Logistics Services</h4>
+<a class="mega-menu-item" href="services/warehousing.html">
+<span class="material-symbols-outlined text-primary">warehouse</span>
+<div>
+<p class="font-bold text-sm">Warehousing</p>
+<p class="text-xs text-on-surface-variant">Free zone storage & fulfillment</p>
+</div>
+</a>
+<a class="mega-menu-item" href="services/customs-clearance.html">
+<span class="material-symbols-outlined text-primary">assignment_turned_in</span>
+<div>
+<p class="font-bold text-sm">Customs Clearance</p>
+<p class="text-xs text-on-surface-variant">Dubai customs brokerage</p>
+</div>
+</a>
+<a class="mega-menu-item" href="services/supply-chain.html">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+<div>
+<p class="font-bold text-sm">Supply Chain Solutions</p>
+<p class="text-xs text-on-surface-variant">4PL control tower optimization</p>
+</div>
+</a>
+</div>
+<div class="mega-menu-column bg-surface-container-low p-4 rounded-xl flex flex-col justify-between">
+<div>
+<h4 class="text-on-background">Need Logistics Support?</h4>
+<p class="font-body-sm text-on-surface-variant mb-4">Request a custom cargo quote or speak with our logistics engineers.</p>
+</div>
+<a class="btn-primary w-full justify-center text-xs" href="request-quote.html">Get Free Quote →</a>
+</div>
+</div>
+</div>
+
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="industries.html">Industries</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="global-network.html">Global Network</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="tracking.html">Tracking</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Contact</a>
+</div>
+
+<!-- Right: CTA Button & Mobile Toggle -->
+<div class="flex items-center gap-4">
+<button class="btn-primary hidden sm:inline-flex" onclick="window.location.href='request-quote.html'">Request Quote</button>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle Navigation Menu" class="lg:hidden p-2 text-on-surface-variant" id="mobile-menu-toggle">
+<span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+</div>
+</nav>
+
+<!-- Mobile Collapsible Navigation Drawer -->
+<div class="hidden lg:hidden bg-surface-container-lowest border-b border-border-light px-margin-mobile py-4 space-y-3" id="mobile-menu">
+<a class="block font-bold text-primary" href="index.html">Home</a>
+<a class="block text-on-surface-variant" href="about.html">About Us</a>
+<a class="block text-on-surface-variant font-bold" href="services.html">Services</a>
+<div class="pl-4 space-y-2 font-body-sm text-on-surface-variant">
+<a class="block" href="services/air-freight.html">• Air Freight</a>
+<a class="block" href="services/ocean-freight.html">• Ocean Freight</a>
+<a class="block" href="services/road-freight.html">• Road Freight</a>
+<a class="block" href="services/warehousing.html">• Warehousing</a>
+<a class="block" href="services/customs-clearance.html">• Customs Clearance</a>
+<a class="block" href="services/supply-chain.html">• Supply Chain Solutions</a>
+</div>
+<a class="block text-on-surface-variant" href="industries.html">Industries</a>
+<a class="block text-on-surface-variant" href="global-network.html">Global Network</a>
+<a class="block text-on-surface-variant" href="tracking.html">Tracking</a>
+<a class="block text-on-surface-variant" href="contact.html">Contact Us</a>
+<a class="btn-primary w-full justify-center mt-4" href="request-quote.html">Request Quote</a>
+</div>
+</header>
+
+<main id="main-content">
+<!-- HERO SECTION -->
+<section class="relative h-[720px] min-h-[500px] flex items-center overflow-hidden bg-on-background">
+<div class="absolute inset-0 opacity-40">
+<img alt="Cargo airplane landing at airport" class="w-full h-full object-cover" height="1080" src="assets/images/hero/home-hero.webp" width="1920"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-on-background via-on-background/50 to-transparent"></div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-desktop w-full text-on-primary">
+<div class="max-w-2xl space-y-6">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary font-label-sm uppercase tracking-widest">Global Logistics Engineering</span>
+<h1 class="font-headline-xl text-headline-xl text-white leading-tight">
+          Global Logistics,<br/>Delivered with Precision.
+        </h1>
+<p class="font-body-lg text-body-lg text-surface-variant max-w-lg">
+          End-to-end supply chain management bridging East and West. Combining advanced telematics and an international network to move your cargo seamlessly.
+        </p>
+<div class="flex flex-wrap gap-4 pt-2">
+<a class="btn-primary" href="request-quote.html">
+          Request a Quote <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="btn-glass" href="contact.html">
+          Contact Our Team
+        </a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TRACKING PREVIEW WIDGET -->
+<section class="relative z-20 -mt-12 px-margin-mobile">
+<div class="max-w-4xl mx-auto bg-surface-container-lowest p-6 rounded-2xl shadow-enterprise border border-border-light flex flex-col md:flex-row items-center gap-4">
+<div class="flex-1 flex items-center gap-3 px-4 bg-surface-container-low rounded-xl border border-border-light w-full">
+<span class="material-symbols-outlined text-outline">location_searching</span>
+<input class="w-full bg-transparent border-none py-3 font-body-md outline-none" placeholder="Enter Shipment No., Container ID, AWB, or BL (e.g. CN-8829-X)" type="text"/>
+</div>
+<button class="btn-primary btn-track w-full md:w-auto justify-center py-3">Track Shipment</button>
+<a class="text-primary font-label-md hover:underline whitespace-nowrap text-center" href="tracking.html">Tracking Portal →</a>
+</div>
+</section>
+
+<!-- ABOUT PREVIEW SECTION -->
+<section class="py-24 max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-6">
+<span class="text-primary font-label-sm uppercase tracking-widest block">About Connect Logistics</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Who is Connect Logistics?</h2>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+        For over 20 years, Connect Logistics has provided global supply chain orchestration from our Dubai headquarters. We connect air cargo, ocean shipping, GCC overland transport, and free zone contract warehousing into one seamless network.
+      </p>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+        Our mission is to empower global enterprises with unyielding precision, real-time satellite telemetry, and zero-friction customs compliance across 150+ countries.
+      </p>
+<div class="pt-2">
+<a class="btn-primary" href="about.html">Learn More →</a>
+</div>
+</div>
+<div class="relative rounded-3xl overflow-hidden shadow-2xl border border-border-light">
+<img alt="Connect Logistics Corporate Headquarters in Dubai" class="w-full h-auto object-cover" height="600" loading="lazy" src="assets/images/about/company-hq.webp" width="800"/>
+</div>
+</div>
+</section>
+
+<!-- SERVICES PREVIEW SECTION (EXACTLY 6 CARDS) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-16 text-center">
+<span class="text-primary font-label-sm uppercase tracking-widest block mb-2">Core Services Overview</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Enterprise Freight & Logistics Capabilities</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Specialized multi-modal solutions tailored to your global supply chain demands.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+<!-- Card 1: Air Freight -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='services/air-freight.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Air Freight cargo loading" class="w-full h-full object-cover group-hover:scale-105 transition-transform" height="600" loading="lazy" src="assets/images/services/air-freight.webp" width="800"/>
+</div>
+<div class="p-6">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">flight</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Air Freight</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Express air solutions with global coverage, charter capacities, and temperature-controlled aviation transit.</p>
+<a class="text-primary font-label-md flex items-center gap-1" href="services/air-freight.html">Learn More <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+</div>
+</div>
+
+<!-- Card 2: Ocean Freight -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='services/ocean-freight.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Ocean Freight container ship at sea" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/services/ocean-freight.webp" width="800"/>
+</div>
+<div class="p-6">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">directions_boat</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Ocean Freight</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Cost-effective FCL and LCL container shipping connecting major maritime ports with scheduled weekly sailings.</p>
+<a class="text-primary font-label-md flex items-center gap-1" href="services/ocean-freight.html">Learn More <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+</div>
+</div>
+
+<!-- Card 3: Road Freight -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='services/road-freight.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="GCC Road Freight trucking fleet" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/services/road-freight.webp" width="800"/>
+</div>
+<div class="p-6">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">local_shipping</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Road Freight</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Reliable land transport across the GCC, featuring dedicated FTL/LTL fleets and real-time GPS telemetry.</p>
+<a class="text-primary font-label-md flex items-center gap-1" href="services/road-freight.html">Learn More <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+</div>
+</div>
+
+<!-- Card 4: Warehousing -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='services/warehousing.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Automated warehousing facility" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/services/warehousing.webp" width="800"/>
+</div>
+<div class="p-6">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">warehouse</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Warehousing</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Jebel Ali Free Zone contract storage, high-rack automated fulfillment, and cold storage facilities.</p>
+<a class="text-primary font-label-md flex items-center gap-1" href="services/warehousing.html">Learn More <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+</div>
+</div>
+
+<!-- Card 5: Customs Clearance -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='services/customs-clearance.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Customs clearance and trade inspection" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/services/customs-clearance.webp" width="800"/>
+</div>
+<div class="p-6">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">assignment_turned_in</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Customs Clearance</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Licensed customs brokerage, Mirsal II digital declarations, and tariff classification compliance.</p>
+<a class="text-primary font-label-md flex items-center gap-1" href="services/customs-clearance.html">Learn More <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+</div>
+</div>
+
+<!-- Card 6: Supply Chain Solutions -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='services/supply-chain.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="4PL Supply chain control tower dashboard" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/services/supply-chain.webp" width="800"/>
+</div>
+<div class="p-6">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[28px]">account_tree</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Supply Chain Solutions</h3>
+<p class="font-body-md text-on-surface-variant mb-4">4PL control tower management offering predictive analytics, carrier procurement, and end-to-end visibility.</p>
+<a class="text-primary font-label-md flex items-center gap-1" href="services/supply-chain.html">Learn More <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+</div>
+</div>
+</div>
+
+<div class="text-center">
+<a class="btn-primary px-8 py-3" href="services.html">View All Services →</a>
+</div>
+</div>
+</section>
+
+<!-- INDUSTRIES PREVIEW SECTION (EXACTLY 6 CARDS) -->
+<section class="py-24">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-16 text-center">
+<span class="text-primary font-label-sm uppercase tracking-widest block mb-2">Industry Verticals</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Tailored Logistics for Key Sectors</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Customized compliance, security, and velocity for specialized commercial domains.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+<!-- Industry 1: Healthcare & Pharma -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='industries.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Healthcare & pharmaceutical cold chain logistics" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/industries/healthcare.webp" width="800"/>
+</div>
+<div class="p-6">
+<span class="material-symbols-outlined text-primary text-[36px] mb-2">medical_services</span>
+<h3 class="font-headline-md text-headline-md mb-2">Healthcare & Pharma</h3>
+<p class="font-body-md text-on-surface-variant mb-4">GDP-compliant cold-chain distribution for pharmaceuticals and medical devices.</p>
+<span class="text-primary font-label-md flex items-center gap-1">Explore Industry →</span>
+</div>
+</div>
+
+<!-- Industry 2: Retail & E-commerce -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='industries.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Retail & e-commerce fulfillment warehouse" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/industries/retail.webp" width="800"/>
+</div>
+<div class="p-6">
+<span class="material-symbols-outlined text-primary text-[36px] mb-2">shopping_bag</span>
+<h3 class="font-headline-md text-headline-md mb-2">Retail & E-commerce</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Omnichannel fulfillment, last-mile GCC integration, and rapid return processing.</p>
+<span class="text-primary font-label-md flex items-center gap-1">Explore Industry →</span>
+</div>
+</div>
+
+<!-- Industry 3: Automotive -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='industries.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Automotive parts and vehicle logistics" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/industries/automotive.webp" width="800"/>
+</div>
+<div class="p-6">
+<span class="material-symbols-outlined text-primary text-[36px] mb-2">directions_car</span>
+<h3 class="font-headline-md text-headline-md mb-2">Automotive</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Just-In-Time production feeding, spare parts hubs, and EV battery logistics.</p>
+<span class="text-primary font-label-md flex items-center gap-1">Explore Industry →</span>
+</div>
+</div>
+
+<!-- Industry 4: Oil & Gas -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='industries.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Oil & gas energy heavy project cargo" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/industries/oil-gas.webp" width="800"/>
+</div>
+<div class="p-6">
+<span class="material-symbols-outlined text-primary text-[36px] mb-2">oil_barrel</span>
+<h3 class="font-headline-md text-headline-md mb-2">Oil & Gas</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Heavy-lift project cargo, offshore supply bases, and rig transport solutions.</p>
+<span class="text-primary font-label-md flex items-center gap-1">Explore Industry →</span>
+</div>
+</div>
+
+<!-- Industry 5: Manufacturing -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='industries.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="Manufacturing plant raw material logistics" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/industries/manufacturing.webp" width="800"/>
+</div>
+<div class="p-6">
+<span class="material-symbols-outlined text-primary text-[36px] mb-2">precision_manufacturing</span>
+<h3 class="font-headline-md text-headline-md mb-2">Manufacturing</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Inbound raw material logistics, plant relocation, and heavy machinery shipping.</p>
+<span class="text-primary font-label-md flex items-center gap-1">Explore Industry →</span>
+</div>
+</div>
+
+<!-- Industry 6: Technology -->
+<div class="card-enterprise overflow-hidden flex flex-col justify-between p-0" onclick="window.location.href='industries.html'">
+<div class="aspect-[16/9] overflow-hidden">
+<img alt="High-tech semiconductor and electronics shipping" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/industries/technology.webp" width="800"/>
+</div>
+<div class="p-6">
+<span class="material-symbols-outlined text-primary text-[36px] mb-2">memory</span>
+<h3 class="font-headline-md text-headline-md mb-2">Technology</h3>
+<p class="font-body-md text-on-surface-variant mb-4">High-security anti-static transport for microchips, servers, and consumer tech.</p>
+<span class="text-primary font-label-md flex items-center gap-1">Explore Industry →</span>
+</div>
+</div>
+</div>
+
+<div class="text-center">
+<a class="btn-primary px-8 py-3" href="industries.html">View All Industries →</a>
+</div>
+</div>
+</section>
+
+<!-- GLOBAL NETWORK PREVIEW SECTION -->
+<section class="py-24 bg-on-background text-on-primary">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<span class="text-primary font-label-sm uppercase tracking-widest block mb-2">Global Coverage</span>
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Strategic Trade Corridors & GCC Hubs</h2>
+<p class="font-body-lg text-surface-variant max-w-2xl mx-auto mb-12">Connecting vital economic centers across 150+ countries with regional logistics nodes in Dubai, Riyadh, and Dammam.</p>
+
+<div class="max-w-4xl mx-auto mb-12 rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+<img alt="Connect Logistics World Trade Route Map" class="w-full h-auto object-cover" height="800" loading="lazy" src="assets/images/global-network/world-map.webp" width="1200"/>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 text-center">
+<div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+<p class="font-headline-lg text-primary">150+</p>
+<p class="font-label-md text-surface-variant mt-1">Countries Served</p>
+</div>
+<div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+<p class="font-headline-lg text-primary">5</p>
+<p class="font-label-md text-surface-variant mt-1">GCC Airport Hubs</p>
+</div>
+<div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+<p class="font-headline-lg text-primary">12</p>
+<p class="font-label-md text-surface-variant mt-1">Maritime Trade Lanes</p>
+</div>
+<div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+<p class="font-headline-lg text-primary">24/7</p>
+<p class="font-label-md text-surface-variant mt-1">Telemetry Monitoring</p>
+</div>
+</div>
+
+<a class="btn-primary px-8 py-3" href="global-network.html">Explore Global Network →</a>
+</div>
+</section>
+
+<!-- WHY CHOOSE CONNECT LOGISTICS SECTION -->
+<section class="py-24 max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-16 text-center">
+<span class="text-primary font-label-sm uppercase tracking-widest block mb-2">Why Partner With Us</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Enterprise Excellence & Unmatched Control</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Built for global enterprises demanding absolute reliability and total visibility.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="card-enterprise p-8 space-y-4">
+<span class="material-symbols-outlined text-primary text-[40px]">verified_user</span>
+<h3 class="font-headline-md">Guaranteed Capacity</h3>
+<p class="font-body-md text-on-surface-variant">Priority carrier space allocation across air cargo fleets and major ocean container liners even during peak seasons.</p>
+</div>
+<div class="card-enterprise p-8 space-y-4">
+<span class="material-symbols-outlined text-primary text-[40px]">radar</span>
+<h3 class="font-headline-md">Live Satellite Telemetry</h3>
+<p class="font-body-md text-on-surface-variant">Real-time GPS status, temperature monitoring, and port clearance alerts direct from our control tower.</p>
+</div>
+<div class="card-enterprise p-8 space-y-4">
+<span class="material-symbols-outlined text-primary text-[40px]">gavel</span>
+<h3 class="font-headline-md">Duty & Tariff Optimization</h3>
+<p class="font-body-md text-on-surface-variant">In-house Dubai Customs brokers ensuring Mirsal II compliance, duty exemptions, and free zone transfers.</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT PREVIEW SECTION -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div class="space-y-6">
+<span class="text-primary font-label-sm uppercase tracking-widest block">Contact Headquarters</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Connect With Our Dubai Operations Team</h2>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+          Have an urgent freight inquiry or need a custom logistics solution? Our Dubai control tower team is available 24/7.
+        </p>
+
+<div class="space-y-4 pt-2 font-body-sm">
+<p class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<strong class="text-on-background">Location:</strong> Sheikh Zayed Road, Logistics Tower 18, Dubai, UAE
+        </p>
+<p class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">phone</span>
+<strong class="text-on-background">Phone:</strong> +971 4 123 4567
+        </p>
+<p class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">mail</span>
+<strong class="text-on-background">Email:</strong> info@connectlogistics.ae
+        </p>
+<p class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<strong class="text-on-background">Working Hours:</strong> Mon-Sat: 08:00 - 18:00 GST
+        </p>
+</div>
+
+<div class="pt-4 flex items-center gap-4">
+<a class="btn-primary" href="contact.html">Learn More →</a>
+<a aria-label="Chat on WhatsApp" class="btn-secondary flex items-center gap-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50" href="https://wa.me/97141234567" target="_blank">
+<span class="material-symbols-outlined">chat</span> Chat on WhatsApp
+        </a>
+</div>
+</div>
+
+<!-- Mini Contact Form -->
+<form class="card-enterprise p-8 space-y-4" onsubmit="event.preventDefault(); alert('Message sent to Connect Logistics support.');">
+<h3 class="font-headline-md text-headline-md border-b pb-2">Quick Message</h3>
+<div>
+<label class="font-label-md block mb-1">Your Name</label>
+<input class="form-input" placeholder="e.g. Sarah Jenkins" required="" type="text"/>
+</div>
+<div>
+<label class="font-label-md block mb-1">Business Email</label>
+<input class="form-input" placeholder="e.g. sarah@enterprise.com" required="" type="email"/>
+</div>
+<div>
+<label class="font-label-md block mb-1">Message</label>
+<textarea class="form-input h-24" placeholder="How can we assist your supply chain?" required=""></textarea>
+</div>
+<button class="btn-primary w-full justify-center py-3" type="submit">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<!-- FLOATING ACTION BUTTONS (DESKTOP & MOBILE) -->
+<div class="floating-actions">
+<button aria-label="Back to Top" class="floating-btn back-to-top" id="back-to-top">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<a aria-label="Call Logistics Team" class="floating-btn floating-call" href="tel:+97141234567">
+<span class="material-symbols-outlined">call</span>
+</a>
+<a aria-label="Chat on WhatsApp" class="floating-btn floating-whatsapp" href="https://wa.me/97141234567" target="_blank">
+<span class="material-symbols-outlined">chat</span>
+</a>
+</div>
+
+<!-- UNIFORM ENTERPRISE FOOTER -->
+<footer class="footer-enterprise">
+<div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-5 gap-8 border-b border-outline-variant/20">
+<div class="md:col-span-2 space-y-4">
+<img alt="Connect Logistics Logo" class="h-10 w-auto mb-2" height="40" src="assets/images/logos/connect-logistics-white.svg" width="180"/>
+<p class="font-body-sm text-surface-variant max-w-sm">Connect Logistics is a premier enterprise freight forwarder and 4PL supply chain operator connecting global trade lanes with precision control.</p>
+<p class="font-body-sm text-surface-variant">Sheikh Zayed Road, Logistics Tower Floor 18, PO Box 8842, Dubai, UAE</p>
+</div>
+<div>
+<h4 class="font-label-md text-white uppercase tracking-widest mb-4">Quick Links</h4>
+<ul class="space-y-2 font-body-sm">
+<li><a class="hover:text-white transition-colors" href="index.html">Home</a></li>
+<li><a class="hover:text-white transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="services.html">Services</a></li>
+<li><a class="hover:text-white transition-colors" href="industries.html">Industries</a></li>
+<li><a class="hover:text-white transition-colors" href="global-network.html">Global Network</a></li>
+<li><a class="hover:text-white transition-colors" href="tracking.html">Tracking Portal</a></li>
+<li><a class="hover:text-white transition-colors" href="contact.html">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-white uppercase tracking-widest mb-4">Services</h4>
+<ul class="space-y-2 font-body-sm">
+<li><a class="hover:text-white transition-colors" href="services/air-freight.html">Air Freight</a></li>
+<li><a class="hover:text-white transition-colors" href="services/ocean-freight.html">Ocean Freight</a></li>
+<li><a class="hover:text-white transition-colors" href="services/road-freight.html">Road Freight</a></li>
+<li><a class="hover:text-white transition-colors" href="services/warehousing.html">Warehousing</a></li>
+<li><a class="hover:text-white transition-colors" href="services/customs-clearance.html">Customs Clearance</a></li>
+<li><a class="hover:text-white transition-colors" href="services/supply-chain.html">Supply Chain Solutions</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-white uppercase tracking-widest mb-4">Contact Info</h4>
+<p class="font-body-sm mb-1">Phone: +971 4 123 4567</p>
+<p class="font-body-sm mb-1">Email: info@connectlogistics.ae</p>
+<p class="font-body-sm mb-4">Hours: Mon-Sat 08:00-18:00 GST</p>
+<a class="btn-secondary text-xs border-white text-white py-2 px-4 inline-block" href="request-quote.html">Get a Quote</a>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-6 flex flex-col md:flex-row justify-between items-center gap-4 font-body-sm text-surface-variant">
+<p>© 2026 Connect Logistics. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:underline" href="#">Privacy Policy</a>
+<a class="hover:underline" href="#">Terms of Service</a>
+<a class="hover:underline" href="sitemap.xml">Sitemap</a>
+</div>
+</div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/animations.js"></script>
+<script src="assets/js/tracking.js"></script>
+</body>
+</html>

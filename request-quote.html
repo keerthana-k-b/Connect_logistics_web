@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Request a Quote | Connect Logistics Dubai</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="assets/css/main.css" rel="stylesheet" />
+    <link href="assets/css/components.css" rel="stylesheet" />
+    <link href="assets/css/utilities.css" rel="stylesheet" />
+    <link href="assets/css/responsive.css" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#0052dd",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-fixed": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "border-light": "#E2E8F0",
+                        "on-background": "#191c1e",
+                        "primary": "#004ccd",
+                        "on-primary-fixed": "#00174c",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-container": "#dae2fd",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary-container": "#f3f3ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003da9",
+                        "outline-variant": "#c3c6d8",
+                        "surface-bright": "#f7f9fb",
+                        "outline": "#737687",
+                        "tertiary-fixed": "#ffdbca",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "success-green": "#16A34A",
+                        "primary-container": "#0f62fe",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary": "#913e00",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#eff1f3",
+                        "background": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#341100",
+                        "tertiary-container": "#b85000",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container": "#eceef0",
+                        "primary-fixed": "#dbe1ff",
+                        "surface": "#f7f9fb",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-surface-variant": "#424656",
+                        "surface-dim": "#d8dadc",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-container": "#fff1eb",
+                        "surface-alt": "#F1F5F9",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary": "#565e74",
+                        "surface-container-low": "#f2f4f6",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#191c1e",
+                        "ocean-blue": "#1E3A8A",
+                        "text-secondary": "#475569"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "stack-sm": "8px",
+                        "container-max": "1280px",
+                        "base": "4px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "headline-xl": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .step-active {
+            color: #004ccd;
+        }
+
+        .step-line-active {
+            background-color: #004ccd;
+        }
+
+        .form-shadow {
+            box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .form-shadow-hover:focus-within {
+            box-shadow: 0px 10px 30px rgba(15, 23, 42, 0.08);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/10">
+    <!-- TopNavBar -->
+    <header
+        class="sticky top-0 w-full z-50 bg-surface-container-lowest dark:bg-on-background shadow-sm dark:border-b dark:border-outline-variant transition-all duration-300 ease-in-out">
+        <nav class="flex justify-between items-center px-margin-desktop h-20 max-w-container-max mx-auto">
+            <div class="flex items-center gap-stack-md">
+                <a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary"
+                    href="index.html">Connect Logistics Dubai</a>
+            </div>
+            <div class="hidden md:flex items-center gap-gutter font-body-md text-body-md">
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors"
+                    href="services.html">Services</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors"
+                    href="industries.html">Industries</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors"
+                    href="global-network.html">Network</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors"
+                    href="tracking.html">Tracking</a>
+                <a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors"
+                    href="about.html">About</a>
+            </div>
+            <div class="flex items-center gap-stack-md">
+                <button
+                    class="hidden lg:flex items-center gap-base text-on-surface-variant hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined" data-icon="language">language</span>
+                </button>
+                <button
+                    class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md text-label-md font-bold hover:brightness-110 transition-all"
+                    onclick="window.location.href='request-quote.html'">Request a Quote</button>
+            </div>
+        </nav>
+    </header>
+    <main
+        class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg min-h-[calc(100vh-160px)]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+            <!-- Main Form Column -->
+            <div class="lg:col-span-8 space-y-stack-lg">
+                <!-- Page Title -->
+                <div class="space-y-base">
+                    <h1 class="font-headline-xl text-headline-xl text-on-background">Get a Freight Quote</h1>
+                    <p class="text-text-secondary font-body-lg text-body-lg">Precision logistics starts with a
+                        conversation. Fill out the details below for a tailored logistics solution.</p>
+                </div>
+                <!-- Progress Tracker -->
+                <div class="bg-surface-container-lowest p-stack-md rounded-xl form-shadow">
+                    <div class="relative flex justify-between items-center max-w-2xl mx-auto">
+                        <!-- Connecting Line -->
+                        <div class="absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant -translate-y-1/2 z-0"></div>
+                        <div class="absolute top-1/2 left-0 h-0.5 bg-primary -translate-y-1/2 z-0 transition-all duration-500 ease-out"
+                            id="progress-line" style="width: 33%;"></div>
+                        <!-- Step 1 -->
+                        <div class="relative z-10 flex flex-col items-center gap-base">
+                            <div
+                                class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary font-bold">
+                                1</div>
+                            <span class="font-label-sm text-label-sm text-primary">Shipment</span>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="relative z-10 flex flex-col items-center gap-base">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container text-on-surface-variant font-bold border-2 border-outline-variant"
+                                id="step-circle-2">2</div>
+                            <span class="font-label-sm text-label-sm text-on-surface-variant"
+                                id="step-label-2">Cargo</span>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="relative z-10 flex flex-col items-center gap-base">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container text-on-surface-variant font-bold border-2 border-outline-variant"
+                                id="step-circle-3">3</div>
+                            <span class="font-label-sm text-label-sm text-on-surface-variant"
+                                id="step-label-3">Contact</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Form Steps Container -->
+                <form class="bg-surface-container-lowest p-stack-lg rounded-xl form-shadow space-y-stack-lg"
+                    id="quote-form">
+                    <!-- Step 1: Shipment Details -->
+                    <div class="space-y-stack-md transition-all duration-300" id="form-step-1">
+                        <div class="flex items-center gap-stack-sm pb-stack-sm border-b border-outline-variant">
+                            <span class="material-symbols-outlined text-primary"
+                                data-icon="shipping">cloud_download</span>
+                            <h2 class="font-headline-md text-headline-md text-on-surface">Step 1: Shipment Details</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter pt-stack-sm">
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Origin City / Port</label>
+                                <div class="relative">
+                                    <span
+                                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline"
+                                        data-icon="location_on">location_on</span>
+                                    <input
+                                        class="w-full pl-10 pr-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
+                                        placeholder="e.g. Jebel Ali, Dubai" type="text" />
+                                </div>
+                            </div>
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Destination City /
+                                    Port</label>
+                                <div class="relative">
+                                    <span
+                                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline"
+                                        data-icon="location_away">location_away</span>
+                                    <input
+                                        class="w-full pl-10 pr-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
+                                        placeholder="e.g. Rotterdam, Netherlands" type="text" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-base pt-stack-sm">
+                            <label class="font-label-md text-label-md text-on-surface">Transport Mode</label>
+                            <div class="grid grid-cols-3 gap-stack-md">
+                                <label class="cursor-pointer group">
+                                    <input checked="" class="hidden peer" name="transport" type="radio" />
+                                    <div
+                                        class="flex flex-col items-center gap-stack-sm p-stack-md border-2 border-outline-variant rounded-xl group-hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all text-center">
+                                        <span
+                                            class="material-symbols-outlined text-outline group-hover:text-primary peer-checked:text-primary"
+                                            data-icon="airplanemode_active">airplanemode_active</span>
+                                        <span class="font-label-md text-label-md">Air Freight</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer group">
+                                    <input class="hidden peer" name="transport" type="radio" />
+                                    <div
+                                        class="flex flex-col items-center gap-stack-sm p-stack-md border-2 border-outline-variant rounded-xl group-hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all text-center">
+                                        <span
+                                            class="material-symbols-outlined text-outline group-hover:text-primary peer-checked:text-primary"
+                                            data-icon="directions_boat">directions_boat</span>
+                                        <span class="font-label-md text-label-md">Sea Freight</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer group">
+                                    <input class="hidden peer" name="transport" type="radio" />
+                                    <div
+                                        class="flex flex-col items-center gap-stack-sm p-stack-md border-2 border-outline-variant rounded-xl group-hover:border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all text-center">
+                                        <span
+                                            class="material-symbols-outlined text-outline group-hover:text-primary peer-checked:text-primary"
+                                            data-icon="local_shipping">local_shipping</span>
+                                        <span class="font-label-md text-label-md">Road Freight</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-stack-lg">
+                            <button
+                                class="bg-primary-container text-on-primary-container px-8 py-3 rounded-lg font-bold hover:brightness-110 flex items-center gap-stack-sm transition-all shadow-sm"
+                                onclick="nextStep(2)" type="button">
+                                Continue to Cargo Details
+                                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Step 2: Cargo Info (Hidden by default) -->
+                    <div class="hidden space-y-stack-md transition-all duration-300" id="form-step-2">
+                        <div class="flex items-center gap-stack-sm pb-stack-sm border-b border-outline-variant">
+                            <button class="p-2 hover:bg-surface-container rounded-full transition-colors"
+                                onclick="nextStep(1)" type="button">
+                                <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                            </button>
+                            <span class="material-symbols-outlined text-primary"
+                                data-icon="inventory_2">inventory_2</span>
+                            <h2 class="font-headline-md text-headline-md text-on-surface">Step 2: Cargo Information</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter pt-stack-sm">
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Cargo Type</label>
+                                <select
+                                    class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                                    <option>General Cargo</option>
+                                    <option>Perishables</option>
+                                    <option>Industrial Equipment</option>
+                                    <option>Electronics</option>
+                                    <option>Automotive</option>
+                                </select>
+                            </div>
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Total Weight (kg)</label>
+                                <input
+                                    class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                                    placeholder="0.00" type="number" />
+                            </div>
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Total Volume (CBM)</label>
+                                <input
+                                    class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                                    placeholder="0.00" type="number" />
+                            </div>
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Number of Packages</label>
+                                <input
+                                    class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                                    placeholder="1" type="number" />
+                            </div>
+                        </div>
+                        <div class="space-y-stack-md pt-stack-sm">
+                            <label class="font-label-md text-label-md text-on-surface">Special Requirements</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+                                <label
+                                    class="flex items-center gap-stack-sm p-4 border border-outline-variant rounded-xl cursor-pointer hover:bg-background transition-colors">
+                                    <input class="w-5 h-5 text-primary rounded border-outline focus:ring-primary"
+                                        type="checkbox" />
+                                    <span class="font-body-sm text-body-sm">Temperature Controlled</span>
+                                </label>
+                                <label
+                                    class="flex items-center gap-stack-sm p-4 border border-outline-variant rounded-xl cursor-pointer hover:bg-background transition-colors">
+                                    <input class="w-5 h-5 text-primary rounded border-outline focus:ring-primary"
+                                        type="checkbox" />
+                                    <span class="font-body-sm text-body-sm">Dangerous Goods (HAZMAT)</span>
+                                </label>
+                                <label
+                                    class="flex items-center gap-stack-sm p-4 border border-outline-variant rounded-xl cursor-pointer hover:bg-background transition-colors">
+                                    <input class="w-5 h-5 text-primary rounded border-outline focus:ring-primary"
+                                        type="checkbox" />
+                                    <span class="font-body-sm text-body-sm">Customs Assistance</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-stack-lg">
+                            <button
+                                class="bg-primary-container text-on-primary-container px-8 py-3 rounded-lg font-bold hover:brightness-110 flex items-center gap-stack-sm transition-all shadow-sm"
+                                onclick="nextStep(3)" type="button">
+                                Final Step: Contact Info
+                                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Step 3: Contact (Hidden by default) -->
+                    <div class="hidden space-y-stack-md transition-all duration-300" id="form-step-3">
+                        <div class="flex items-center gap-stack-sm pb-stack-sm border-b border-outline-variant">
+                            <button class="p-2 hover:bg-surface-container rounded-full transition-colors"
+                                onclick="nextStep(2)" type="button">
+                                <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                            </button>
+                            <span class="material-symbols-outlined text-primary" data-icon="badge">badge</span>
+                            <h2 class="font-headline-md text-headline-md text-on-surface">Step 3: Contact Information
+                            </h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter pt-stack-sm">
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Full Name</label>
+                                <input
+                                    class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                                    placeholder="John Doe" type="text" />
+                            </div>
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Company Name</label>
+                                <input
+                                    class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                                    placeholder="Enterprise Dubai LLC" type="text" />
+                            </div>
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Email Address</label>
+                                <input
+                                    class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                                    placeholder="john@enterprise.ae" type="email" />
+                            </div>
+                            <div class="space-y-base">
+                                <label class="font-label-md text-label-md text-on-surface">Phone Number</label>
+                                <input
+                                    class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                                    placeholder="+971 50 000 0000" type="tel" />
+                            </div>
+                        </div>
+                        <div class="space-y-base pt-stack-sm">
+                            <label class="font-label-md text-label-md text-on-surface">Message (Optional)</label>
+                            <textarea
+                                class="w-full px-4 py-3 rounded-lg bg-background border-border-light focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+                                placeholder="Any additional notes about your shipment..." rows="4"></textarea>
+                        </div>
+                        <div class="flex justify-end pt-stack-lg">
+                            <button
+                                class="bg-primary text-on-primary px-10 py-4 rounded-lg font-bold hover:brightness-110 flex items-center gap-stack-sm transition-all shadow-md active:scale-[0.98]"
+                                type="submit">
+                                Submit Quote Request
+                                <span class="material-symbols-outlined" data-icon="send">send</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- Side Summary Panel -->
+            <aside class="lg:col-span-4 sticky top-28 space-y-stack-md">
+                <div
+                    class="bg-surface-container-highest p-stack-lg rounded-xl form-shadow border border-outline-variant">
+                    <h3 class="font-headline-md text-headline-md text-on-background mb-stack-md">Quote Summary</h3>
+                    <div class="space-y-stack-md">
+                        <div class="flex justify-between items-start gap-stack-sm">
+                            <div class="flex items-center gap-base">
+                                <span class="material-symbols-outlined text-outline" data-icon="flight">flight</span>
+                                <span class="font-label-md text-label-md text-text-secondary">Selected Route</span>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-on-surface" id="summary-route">Dubai → Global</p>
+                                <p class="text-xs text-outline">Air Freight</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center gap-stack-sm">
+                            <div class="flex items-center gap-base">
+                                <span class="material-symbols-outlined text-outline" data-icon="weight">weight</span>
+                                <span class="font-label-md text-label-md text-text-secondary">Est. Weight</span>
+                            </div>
+                            <p class="font-bold text-on-surface" id="summary-weight">--- kg</p>
+                        </div>
+                        <div class="flex justify-between items-center gap-stack-sm">
+                            <div class="flex items-center gap-base">
+                                <span class="material-symbols-outlined text-outline"
+                                    data-icon="view_in_ar">view_in_ar</span>
+                                <span class="font-label-md text-label-md text-text-secondary">Est. Volume</span>
+                            </div>
+                            <p class="font-bold text-on-surface" id="summary-volume">--- CBM</p>
+                        </div>
+                        <div class="border-t border-outline-variant pt-stack-md">
+                            <p class="text-xs text-text-secondary mb-base">Estimated Processing Time</p>
+                            <div class="flex items-center gap-stack-sm text-success-green">
+                                <span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+                                <span class="font-bold">Under 2 Hours</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-stack-lg p-stack-sm bg-primary/5 rounded-lg border border-primary/20">
+                        <p class="text-body-sm text-body-sm text-primary flex gap-base">
+                            <span class="material-symbols-outlined text-sm" data-icon="info">info</span>
+                            Quotes are non-binding and subject to final inspection and documentation.
+                        </p>
+                    </div>
+                </div>
+                <!-- Trusted Badge -->
+                <div
+                    class="p-stack-lg rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center gap-stack-md">
+                    <div
+                        class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+                        <span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-on-surface">ISO Certified Logistics</p>
+                        <p class="text-body-sm text-body-sm text-text-secondary">Operating globally from Dubai</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-on-background dark:bg-surface-container-lowest border-t border-outline-variant w-full mt-stack-lg">
+        <div
+            class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+            <div class="space-y-stack-sm">
+                <span class="font-headline-lg text-headline-lg font-extrabold text-on-primary">Connect Logistics</span>
+                <p class="text-surface-variant dark:text-on-surface-variant opacity-80">Global reach. Local expertise.
+                    Based in the heart of Dubai's shipping hub.</p>
+            </div>
+            <div class="space-y-stack-sm">
+                <h4 class="font-label-md text-label-md font-bold text-on-primary mb-stack-sm">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a class="text-surface-variant dark:text-on-surface-variant hover:text-surface-bright transition-colors font-body-sm text-body-sm"
+                            href="#">Sitemap</a></li>
+                    <li><a class="text-surface-variant dark:text-on-surface-variant hover:text-surface-bright transition-colors font-body-sm text-body-sm"
+                            href="#">Locations</a></li>
+                    <li><a class="text-surface-variant dark:text-on-surface-variant hover:text-surface-bright transition-colors font-body-sm text-body-sm"
+                            href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="space-y-stack-sm">
+                <h4 class="font-label-md text-label-md font-bold text-on-primary mb-stack-sm">Services</h4>
+                <ul class="space-y-2">
+                    <li><a class="text-surface-variant dark:text-on-surface-variant hover:text-surface-bright transition-colors font-body-sm text-body-sm"
+                            href="#">Air Freight</a></li>
+                    <li><a class="text-surface-variant dark:text-on-surface-variant hover:text-surface-bright transition-colors font-body-sm text-body-sm"
+                            href="#">Sea Cargo</a></li>
+                    <li><a class="text-surface-variant dark:text-on-surface-variant hover:text-surface-bright transition-colors font-body-sm text-body-sm"
+                            href="#">Customs Clearance</a></li>
+                </ul>
+            </div>
+            <div class="space-y-stack-sm">
+                <h4 class="font-label-md text-label-md font-bold text-on-primary mb-stack-sm">Contact</h4>
+                <p class="text-surface-variant dark:text-on-surface-variant font-body-sm text-body-sm">Sheikh Zayed
+                    Road, Dubai, UAE</p>
+                <p class="text-surface-variant dark:text-on-surface-variant font-body-sm text-body-sm">+971 4 000 0000
+                </p>
+                <div class="flex gap-stack-sm pt-base">
+                    <span class="material-symbols-outlined text-on-primary" data-icon="public">public</span>
+                    <span class="material-symbols-outlined text-on-primary" data-icon="mail">mail</span>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-outline-variant/20 py-stack-md text-center">
+            <p class="text-surface-variant dark:text-on-surface-variant font-body-sm text-body-sm">© 2024 Connect
+                Logistics Dubai. All rights reserved.</p>
+        </div>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/navigation.js"></script>
+        <script src="assets/js/animations.js"></script>
+        <script src="assets/js/forms.js"></script>
+</body>
+
+</html>
