@@ -34,6 +34,26 @@ function initNavigation() {
     }
   });
 
+  // Touch / Keyboard Toggle Support for Mega Menu
+  const megaMenuParent = document.querySelector('.has-mega-menu');
+  if (megaMenuParent) {
+    const trigger = megaMenuParent.querySelector('a');
+    if (trigger) {
+      trigger.addEventListener('click', (e) => {
+        if (window.innerWidth < 992 || 'ontouchstart' in window) {
+          e.preventDefault();
+          megaMenuParent.classList.toggle('is-open');
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!megaMenuParent.contains(e.target)) {
+        megaMenuParent.classList.remove('is-open');
+      }
+    });
+  }
+
   // Mobile Menu Drawer Toggle
   const mobileBtn = document.getElementById('mobile-menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');

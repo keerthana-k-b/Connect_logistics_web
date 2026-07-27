@@ -7,7 +7,7 @@
   background-color: #111827;
   color: #cbd5e1;
   font-size: 13px;
-  border-b: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Header & Sticky Navigation Bar */
@@ -38,12 +38,13 @@
   display: block;
 }
 
-/* Mega Menu Dropdown */
+/* Mega Menu Dropdown (Phase 0 Fix: Default display: none !important) */
 .has-mega-menu {
   position: relative;
 }
 
 .mega-menu-dropdown {
+  display: none !important;
   position: absolute;
   top: 100%;
   left: 50%;
@@ -62,7 +63,11 @@
 }
 
 .has-mega-menu:hover .mega-menu-dropdown,
-.has-mega-menu:focus-within .mega-menu-dropdown {
+.has-mega-menu:focus-within .mega-menu-dropdown,
+.has-mega-menu.is-open .mega-menu-dropdown {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -232,7 +237,7 @@
   border: 2px solid var(--color-outline-variant);
 }
 
-/* Floating Action Bar (WhatsApp, Call, Back to Top) */
+/* Floating Action Bar */
 .floating-actions {
   position: fixed;
   bottom: 24px;
@@ -262,14 +267,6 @@
   transform: scale(1.08);
 }
 
-.floating-whatsapp {
-  background-color: #25D366;
-}
-
-.floating-call {
-  background-color: var(--color-primary);
-}
-
 .back-to-top {
   background-color: var(--color-on-background);
   opacity: 0;
@@ -280,25 +277,6 @@
 .back-to-top.is-active {
   opacity: 1;
   visibility: visible;
-}
-
-/* Accordion Component */
-.faq-accordion summary {
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-
-.faq-accordion summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-accordion[open] .faq-icon {
-  transform: rotate(180deg);
-}
-
-.faq-icon {
-  transition: transform 0.2s ease-in-out;
 }
 
 /* Footer Component */
