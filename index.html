@@ -212,55 +212,72 @@
 </div>
 </nav>
 
-<!-- Mobile Collapsible Navigation Drawer with Accordion Submenus -->
-<div class="hidden lg:hidden bg-surface-container-lowest border-b border-border-light px-margin-mobile py-4 space-y-3" id="mobile-menu">
-<a class="block font-bold text-primary" href="#hero">Home</a>
-<a class="block text-on-surface-variant" href="#about">About Us</a>
-
-<a class="block text-on-surface-variant font-bold" href="services.html">Services ▼</a>
-<div class="pl-4 space-y-2 font-body-sm text-on-surface-variant">
-<a class="block" href="services/air-freight.html">• Air Freight</a>
-<a class="block" href="services/ocean-freight.html">• Ocean Freight</a>
-<a class="block" href="services/road-freight.html">• Road Freight</a>
-<a class="block" href="services/warehousing.html">• Warehousing</a>
-<a class="block" href="services/customs-clearance.html">• Customs Clearance</a>
-<a class="block" href="services/supply-chain.html">• Supply Chain Solutions</a>
+<!-- Mobile Full-Screen Slide Drawer Overlay -->
+<div class="lg:hidden" id="mobile-menu">
+<div class="flex justify-between items-center pb-6 border-b border-white/10">
+<img alt="Connect Logistics Logo" class="h-10 w-auto" height="40" src="assets/images/logos/connect-logistics-white.png" width="160"/>
+<button aria-label="Close Navigation Menu" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors" id="mobile-menu-close">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
 </div>
 
-<a class="block text-on-surface-variant font-bold" href="industries.html">Industries ▼</a>
-<div class="pl-4 space-y-2 font-body-sm text-on-surface-variant">
-<a class="block" href="industries/automotive.html">• Automotive</a>
-<a class="block" href="industries/healthcare.html">• Healthcare</a>
-<a class="block" href="industries/manufacturing.html">• Manufacturing</a>
-<a class="block" href="industries/retail.html">• Retail</a>
-<a class="block" href="industries/ecommerce.html">• E-Commerce</a>
-<a class="block" href="industries/food-logistics.html">• Food Logistics</a>
+<div class="py-6 space-y-4 font-body-lg text-white">
+<a class="block font-bold text-primary py-2 text-xl" href="#hero">Home</a>
+<a class="block text-slate-200 hover:text-primary transition-colors py-2 text-xl" href="#about">About Us</a>
+
+<div>
+<a class="mobile-accordion-toggle flex justify-between items-center text-slate-200 hover:text-primary font-bold py-2 text-xl cursor-pointer" href="services.html">
+  Services <span class="material-symbols-outlined mobile-chevron text-[24px]">expand_more</span>
+</a>
+<div class="hidden pl-4 py-2 space-y-3 font-body-md text-slate-300">
+<a class="block hover:text-primary" href="services/air-freight.html">• Air Freight</a>
+<a class="block hover:text-primary" href="services/ocean-freight.html">• Ocean Freight</a>
+<a class="block hover:text-primary" href="services/road-freight.html">• Road Freight</a>
+<a class="block hover:text-primary" href="services/warehousing.html">• Warehousing</a>
+<a class="block hover:text-primary" href="services/customs-clearance.html">• Customs Clearance</a>
+<a class="block hover:text-primary" href="services/supply-chain.html">• Supply Chain Solutions</a>
+</div>
 </div>
 
-<a class="block text-on-surface-variant" href="#technology">Technology &amp; Control Tower</a>
-<a class="block text-on-surface-variant" href="#tracking">Tracking Portal</a>
-<a class="block text-on-surface-variant" href="#contact">Contact Us</a>
-<a class="btn-primary w-full justify-center mt-4" href="request-quote.html">Request Quote</a>
+<div>
+<a class="mobile-accordion-toggle flex justify-between items-center text-slate-200 hover:text-primary font-bold py-2 text-xl cursor-pointer" href="industries.html">
+  Industries <span class="material-symbols-outlined mobile-chevron text-[24px]">expand_more</span>
+</a>
+<div class="hidden pl-4 py-2 space-y-3 font-body-md text-slate-300">
+<a class="block hover:text-primary" href="industries/automotive.html">• Automotive</a>
+<a class="block hover:text-primary" href="industries/healthcare.html">• Healthcare</a>
+<a class="block hover:text-primary" href="industries/manufacturing.html">• Manufacturing</a>
+<a class="block hover:text-primary" href="industries/retail.html">• Retail</a>
+<a class="block hover:text-primary" href="industries/ecommerce.html">• E-Commerce</a>
+<a class="block hover:text-primary" href="industries/food-logistics.html">• Food Logistics</a>
+</div>
+</div>
+
+<a class="block text-slate-200 hover:text-primary transition-colors py-2 text-xl" href="#technology">Technology &amp; Control Tower</a>
+<a class="block text-slate-200 hover:text-primary transition-colors py-2 text-xl" href="#tracking">Tracking Portal</a>
+<a class="block text-slate-200 hover:text-primary transition-colors py-2 text-xl" href="#contact">Contact Us</a>
+<a class="btn-primary w-full justify-center mt-6 text-base py-3" href="request-quote.html">Request Free Quote →</a>
+</div>
 </div>
 </header>
 
 <main id="main-content">
 <!-- 1. HERO SECTION (#hero - Real Corporate Photography + Split/Stacked Layout) -->
 <section class="relative min-h-[580px] lg:h-[680px] flex items-center overflow-hidden bg-on-background" id="hero">
-<div class="absolute inset-0 opacity-80">
+<div class="absolute inset-0 opacity-85">
 <img alt="Real corporate container vessel and cargo terminal at Dubai port" class="w-full h-full object-cover" height="1080" src="assets/images/hero/hero-global-logistics.webp?v=2" width="1920"/>
 </div>
-<div class="absolute inset-0 bg-gradient-to-r from-on-background/95 via-on-background/70 to-transparent"></div>
+<div class="img-text-overlay"></div>
 <div class="relative z-10 max-w-container-max mx-auto px-margin-desktop w-full text-on-primary py-16">
 <div class="max-w-2xl space-y-6">
-<span class="inline-block px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-primary font-label-sm uppercase tracking-widest">Global Freight Operations</span>
-<h1 class="font-headline-xl text-headline-xl text-white leading-tight">
+<span class="hero-stagger inline-block px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-primary font-label-sm uppercase tracking-widest">Global Freight Operations</span>
+<h1 class="hero-stagger font-headline-xl text-headline-xl text-white leading-tight">
           Global Freight Logistics,<br/>Delivered with Precision.
         </h1>
-<p class="font-body-lg text-body-lg text-surface-variant max-w-lg">
+<p class="hero-stagger font-body-lg text-body-lg text-surface-variant max-w-lg">
           End-to-end supply chain orchestration bridging East and West. Combining advanced telematics and an international network to move your cargo seamlessly.
         </p>
-<div class="flex flex-wrap gap-4 pt-2">
+<div class="hero-stagger flex flex-wrap gap-4 pt-2">
 <a class="btn-primary" href="request-quote.html">
           Request a Quote <span class="material-symbols-outlined">arrow_forward</span>
 </a>
@@ -292,13 +309,34 @@
 <img alt="Connect Logistics Corporate Operations Team in Dubai HQ" class="w-full h-auto object-cover" height="600" loading="lazy" src="assets/images/about/company-hq.webp?v=2" width="800"/>
 </div>
 </div>
+
+<!-- STATS COUNTER BAR -->
+<div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 border-t border-border-light">
+<div class="stat-card text-center">
+<p class="font-headline-xl text-primary font-bold counter-val" data-suffix="+" data-target="15">0</p>
+<p class="font-body-sm text-on-surface-variant">Years Industry Expertise</p>
+</div>
+<div class="stat-card text-center">
+<p class="font-headline-xl text-primary font-bold counter-val" data-suffix="+" data-target="50">0</p>
+<p class="font-body-sm text-on-surface-variant">Global Trade Corridors</p>
+</div>
+<div class="stat-card text-center">
+<p class="font-headline-xl text-primary font-bold counter-val" data-suffix="+" data-target="10000">0</p>
+<p class="font-body-sm text-on-surface-variant">Annual TEU Shipped</p>
+</div>
+<div class="stat-card text-center">
+<p class="font-headline-xl text-primary font-bold counter-val" data-suffix="%" data-target="99">0</p>
+<p class="font-body-sm text-on-surface-variant">On-Time Delivery Rate</p>
+</div>
+</div>
 </section>
 
 <!-- FULL-WIDTH VISUAL TRANSITION BANNER BEFORE SERVICES -->
 <section class="relative py-20 bg-on-background text-on-primary overflow-hidden">
-<div class="absolute inset-0 opacity-40">
+<div class="absolute inset-0 opacity-60">
 <img alt="Global cargo ocean vessel and international trade corridor" class="w-full h-full object-cover" height="600" loading="lazy" src="assets/images/services/services-banner.webp?v=2" width="1920"/>
 </div>
+<div class="img-text-overlay-vertical"></div>
 <div class="relative z-10 max-w-container-max mx-auto px-margin-desktop text-center">
 <span class="inline-block px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-primary font-label-sm uppercase tracking-widest mb-4">Multimodal Infrastructure</span>
 <h2 class="font-headline-lg text-headline-lg text-white mb-4">Complete Logistics Solutions Across Borders</h2>

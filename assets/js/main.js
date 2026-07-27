@@ -6,10 +6,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Connect Logistics Dubai Platform Initialized.');
 
-  // Initialize modules safely
-  if (typeof initNavigation === 'function') initNavigation();
-  if (typeof initAnimations === 'function') initAnimations();
-  if (typeof initTracking === 'function') initTracking();
-  if (typeof initQuoteForm === 'function') initQuoteForm();
-  if (typeof initFAQ === 'function') initFAQ();
+  try { if (typeof initNavigation === 'function') initNavigation(); } catch (e) { console.error('initNavigation error:', e); }
+  try { if (typeof initAnimations === 'function') initAnimations(); } catch (e) { console.error('initAnimations error:', e); }
+  try { if (typeof initTracking === 'function') initTracking(); } catch (e) { console.error('initTracking error:', e); }
+  try { if (typeof initQuoteForm === 'function') initQuoteForm(); } catch (e) { console.error('initQuoteForm error:', e); }
+  try { if (typeof initFAQ === 'function') initFAQ(); } catch (e) { console.error('initFAQ error:', e); }
 });

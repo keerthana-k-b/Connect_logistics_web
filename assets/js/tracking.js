@@ -4,8 +4,8 @@
  */
 
 function initTracking() {
-  const trackingButton = document.querySelector('button:has(span:contains("Track Shipment")), button.track-btn');
-  const trackingInput = document.querySelector('input[placeholder*="tracking number"]');
+  const trackingButton = document.querySelector('.btn-track, button[type="button"], button');
+  const trackingInput = document.querySelector('input[placeholder*="Shipment"], input[type="text"]');
 
   const handleTrack = () => {
     if (!trackingInput) return;

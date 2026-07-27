@@ -5,39 +5,62 @@
 function initNavigation() {
   const header = document.querySelector('header');
   if (header) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) {
-        header.classList.add('shadow-md', 'py-1');
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        header.classList.add('is-shrunk', 'shadow-md');
       } else {
-        header.classList.remove('shadow-md', 'py-1');
+        header.classList.remove('is-shrunk', 'shadow-md');
       }
-    });
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
   }
 
   // Mobile Drawer Toggle
   const mobileBtn = document.getElementById('mobile-menu-toggle');
+  const mobileCloseBtn = document.getElementById('mobile-menu-close');
   const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
-      mobileBtn.setAttribute('aria-expanded', !isExpanded);
-      mobileMenu.classList.toggle('hidden');
-    });
 
-    // Auto-close mobile menu on tapping any nav link
-    const mobileLinks = mobileMenu.querySelectorAll('a');
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileBtn.setAttribute('aria-expanded', 'false');
+  const openMobileMenu = () => {
+    if (!mobileMenu) return;
+    mobileMenu.classList.add('is-active');
+    if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeMobileMenu = () => {
+    if (!mobileMenu) return;
+    mobileMenu.classList.remove('is-active');
+    if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  if (mobileBtn) mobileBtn.addEventListener('click', (e) => { e.stopPropagation(); openMobileMenu(); });
+  if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', (e) => { e.stopPropagation(); closeMobileMenu(); });
+
+  if (mobileMenu) {
+    // Mobile accordion toggle for sub-menus
+    const accordionToggles = mobileMenu.querySelectorAll('.mobile-accordion-toggle');
+    accordionToggles.forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggle.classList.toggle('is-open');
+        const submenu = toggle.nextElementSibling;
+        if (submenu) {
+          submenu.classList.toggle('hidden');
+        }
       });
     });
 
+    // Auto-close mobile menu on tapping any nav link
+    const mobileLinks = mobileMenu.querySelectorAll('a:not(.mobile-accordion-toggle)');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
     document.addEventListener('click', (e) => {
-      if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
-        mobileMenu.classList.add('hidden');
-        mobileBtn.setAttribute('aria-expanded', 'false');
+      if (mobileMenu.classList.contains('is-active') && !mobileMenu.contains(e.target) && (!mobileBtn || !mobileBtn.contains(e.target))) {
+        closeMobileMenu();
       }
     });
   }

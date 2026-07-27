@@ -5,15 +5,25 @@
 
 /* Prevent any horizontal overflow */
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
+}
+
+/* Touch target accessibility (Minimum 44px height for interactive elements) */
+button,
+a.btn-primary,
+a.btn-secondary,
+a.btn-glass,
+.form-input,
+#mobile-menu-toggle {
+  min-height: 44px;
 }
 
 /* Extra Small Screens (320px to 479px: 320px, 360px, 375px, 390px, 414px) */
 @media (max-width: 479px) {
   .px-margin-desktop {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
   }
 
   .font-headline-xl {
@@ -33,6 +43,23 @@ html, body {
   .logo-img {
     height: 36px !important;
     width: auto !important;
+  }
+
+  #hero {
+    min-height: 520px !important;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  #hero .flex-wrap {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  #hero .btn-primary,
+  #hero .btn-glass {
+    width: 100% !important;
+    justify-content: center !important;
   }
 }
 
