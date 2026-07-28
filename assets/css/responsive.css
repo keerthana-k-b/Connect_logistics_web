@@ -87,9 +87,9 @@ a.btn-nav-cta,
   }
 
   #hero {
-    min-height: 520px !important;
-    padding-top: 2rem !important;
-    padding-bottom: 2rem !important;
+    min-height: 480px !important;
+    padding-top: 4.5rem !important;
+    padding-bottom: 3.5rem !important;
   }
 
   #hero .flex-wrap {
@@ -105,19 +105,22 @@ a.btn-nav-cta,
 
   /* Section hero pages (service/industry) */
   .page-hero-section {
-    padding-top: 60px !important;
-    padding-bottom: 48px !important;
+    padding-top: 4.5rem !important;
+    padding-bottom: 3rem !important;
     min-height: 280px !important;
+    max-height: 420px !important;
   }
 
-  /* Ensure hero text not clipped */
+  /* Ensure hero text not clipped on mobile */
   .page-hero-section h1 {
-    font-size: 28px !important;
+    font-size: clamp(1.75rem, 6.5vw, 2.25rem) !important;
+    line-height: 1.25 !important;
     margin-bottom: 12px !important;
   }
 
   .page-hero-section p {
-    font-size: 15px !important;
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
   }
 }
 
