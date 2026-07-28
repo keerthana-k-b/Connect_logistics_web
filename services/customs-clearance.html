@@ -7,16 +7,25 @@
 <meta content="Licensed Dubai customs clearance brokerage, tariff classification, and import/export compliance." name="description"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://keerthana-k-b.github.io/Connect_logistics_web/services/customs-clearance.html" rel="canonical"/>
+
+<!-- Favicon Infrastructure -->
 <link href="../favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="../assets/images/logos/connect-globe-icon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="../favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
 <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="../site.webmanifest" rel="manifest"/>
 <meta content="#0B1E3D" name="theme-color"/>
+
+<!-- Font Preloading -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+
+<!-- Lucide Icon System -->
 <script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Central Design Tokens -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="../assets/css/main.css" rel="stylesheet"/>
 <link href="../assets/css/components.css" rel="stylesheet"/>
@@ -25,9 +34,17 @@
 </head>
 <body class="bg-background text-on-surface font-body-md">
 <a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Header Navigation -->
 <header class="header-sticky">
   <nav aria-label="Main Navigation" class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto w-full h-full">
-    <div class="logo-container"><a href="../index.html"><img alt="Connect Logistics Logo" class="logo-img" height="40" src="../assets/images/logos/connect-logistics-white.png" width="180"/></a></div>
+    <div class="logo-container">
+      <a class="logo-text-brand" href="../index.html">
+        <img alt="Connect Logistics Globe Mark" class="logo-icon-mark" height="36" src="../assets/images/logos/connect-globe-icon.svg" width="36"/>
+        <span>CONNECT <span class="logo-text-accent">LOGISTICS</span></span>
+      </a>
+    </div>
+
     <div class="desktop-nav-links hidden lg:flex items-center gap-7">
       <a class="nav-link" href="../index.html">Home</a>
       <a class="nav-link" href="../index.html#about">About</a>
@@ -35,45 +52,54 @@
       <a class="nav-link" href="../industries.html">Industries</a>
       <a class="nav-link" href="../global-network.html">Global Network</a>
       <a class="nav-link" href="../tracking.html">Tracking</a>
+      <a class="nav-link" href="../index.html#contact">Contact</a>
     </div>
+
     <div class="flex items-center gap-3">
-      <a class="btn-primary bg-accent-amber text-white font-semibold px-5 py-2.5 rounded-xl text-sm hidden sm:inline-flex" href="../request-quote.html">Request Quote</a>
-      <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open Navigation Menu" class="lg:hidden p-2 rounded-lg text-slate-200" id="mobile-menu-toggle"><i data-lucide="menu" class="w-6 h-6"></i></button>
+      <a class="btn-nav-track hidden md:inline-flex" href="../tracking.html">
+        <i data-lucide="search" class="w-4 h-4"></i> Track Cargo
+      </a>
+      <a class="btn-nav-amber hidden sm:inline-flex" href="../request-quote.html">Request Quote</a>
     </div>
   </nav>
-  <div id="mobile-menu" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="drawer-header"><img alt="Connect Logistics Logo" class="h-8 w-auto" height="32" src="../assets/images/logos/connect-logistics-white.png" width="140"/><button class="drawer-close-btn" id="mobile-menu-close"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-    <div class="drawer-nav-body">
-      <div class="drawer-nav-item"><a class="drawer-link" href="../index.html"><i data-lucide="home" class="w-5 h-5 text-accent-blue"></i> Home</a></div>
-      <div class="drawer-nav-item"><a class="drawer-link drawer-link-active" href="../services.html"><i data-lucide="package" class="w-5 h-5 text-accent-blue"></i> Services</a></div>
-    </div>
-  </div>
 </header>
+
 <main id="main-content">
 <section class="relative py-20 bg-primary text-white text-center">
   <div class="max-w-container-max mx-auto px-margin-desktop">
-    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-blue/20 text-accent-blue font-semibold text-xs uppercase mb-4"><i data-lucide="file-text" class="w-4 h-4"></i> Customs Brokerage</span>
+    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-blue/20 text-accent-blue font-semibold text-xs tracking-wider uppercase mb-4">
+      <i data-lucide="file-text" class="w-4 h-4"></i> Customs Brokerage
+    </span>
     <h1 class="font-heading text-4xl sm:text-5xl font-extrabold text-white mb-4">Customs Clearance Solutions</h1>
-    <p class="text-slate-300 text-lg max-w-xl mx-auto">Zero-friction customs clearance in Dubai seaports, airports, and GCC border posts.</p>
+    <p class="font-body text-slate-200 text-lg max-w-xl mx-auto">Zero-friction customs clearance in Dubai seaports, airports, and GCC border posts.</p>
   </div>
 </section>
+
 <section class="py-20 max-w-container-max mx-auto px-margin-desktop">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
     <div class="space-y-6">
       <h2 class="font-heading text-3xl font-bold text-primary">Dubai Customs Compliance Experts</h2>
-      <p class="text-slate-600">Connect Logistics licensed customs brokers handle electronic declarations, duty exemptions, and tariff compliance for fast release.</p>
-      <a class="bg-accent-amber text-white font-bold px-6 py-3 rounded-xl inline-block text-sm" href="../request-quote.html">Get Customs Quote</a>
+      <p class="text-slate-700 text-base leading-relaxed font-medium">
+        Connect Logistics licensed customs brokers handle electronic declarations, duty exemptions, and tariff compliance for fast release.
+      </p>
+      <a class="btn-nav-amber py-3 px-6 rounded-xl inline-block text-sm font-bold" href="../request-quote.html">Get Customs Quote</a>
     </div>
-    <div class="rounded-2xl overflow-hidden shadow-xl"><img alt="Customs Inspection" class="w-full h-auto object-cover" height="600" loading="lazy" src="../assets/images/services/customs-clearance.webp?v=2" width="800"/></div>
+    <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+      <img alt="Customs Inspection" class="w-full h-auto object-cover" height="600" loading="lazy" src="../assets/images/services/customs-clearance.webp?v=2" width="800"/>
+    </div>
   </div>
 </section>
 </main>
-<footer class="bg-primary text-white py-12 text-center text-xs text-slate-400">
+
+<footer class="bg-primary text-white py-12 text-center text-xs text-slate-300 font-medium">
   <p>© 2026 Connect Logistics Dubai Cargo LLC. All rights reserved.</p>
   <div class="flex justify-center gap-6 mt-4"><a data-modal="privacy" href="#privacy">Privacy Policy</a><a data-modal="terms" href="#terms">Terms of Service</a></div>
 </footer>
-<div class="modal-backdrop" id="privacy" aria-hidden="true"><div class="modal-window"><div class="modal-header"><h3 class="font-bold text-primary">Privacy Policy</h3><button class="modal-close"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="modal-body"><p>Connect Logistics privacy policy.</p></div></div></div>
-<div class="modal-backdrop" id="terms" aria-hidden="true"><div class="modal-window"><div class="modal-header"><h3 class="font-bold text-primary">Terms of Service</h3><button class="modal-close"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="modal-body"><p>Connect Logistics terms.</p></div></div></div>
-<script src="../assets/js/main.js"></script><script src="../assets/js/navigation.js"></script>
+
+<div class="modal-backdrop" id="privacy" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-window"><div class="modal-header"><h3 class="font-bold text-primary">Privacy Policy</h3><button class="modal-close"><i data-lucide="x" class="w-5 h-5 text-slate-500"></i></button></div><div class="modal-body"><p>Connect Logistics privacy policy.</p></div><div class="modal-footer"><button class="modal-close bg-primary text-white font-semibold px-5 py-2 rounded-lg text-sm">Close</button></div></div></div>
+<div class="modal-backdrop" id="terms" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-window"><div class="modal-header"><h3 class="font-bold text-primary">Terms of Service</h3><button class="modal-close"><i data-lucide="x" class="w-5 h-5 text-slate-500"></i></button></div><div class="modal-body"><p>Connect Logistics terms.</p></div><div class="modal-footer"><button class="modal-close bg-primary text-white font-semibold px-5 py-2 rounded-lg text-sm">Close</button></div></div></div>
+
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/navigation.js"></script>
 </body>
 </html>
