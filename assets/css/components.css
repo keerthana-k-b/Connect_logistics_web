@@ -712,3 +712,230 @@
 .drawer-close-btn:active {
   transform: scale(0.95);
 }
+
+/* ==========================================================================
+   LUCIDE ICONS & ICON BUTTONS STYLING
+   ========================================================================== */
+[data-lucide], .lucide {
+  display: inline-block;
+  vertical-align: middle;
+  stroke-width: 2px;
+  flex-shrink: 0;
+}
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 82, 255, 0.08);
+  color: var(--color-accent-blue);
+  transition: all 0.25s ease;
+}
+
+.icon-box-primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.icon-box-amber {
+  background: rgba(224, 106, 38, 0.12);
+  color: var(--color-accent-amber);
+}
+
+/* ==========================================================================
+   BENTO GRID & ASYMMETRIC CARD SYSTEM
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.bento-col-8 {
+  grid-column: span 8 / span 8;
+}
+
+.bento-col-4 {
+  grid-column: span 4 / span 4;
+}
+
+.bento-col-6 {
+  grid-column: span 6 / span 6;
+}
+
+@media (max-width: 1023px) {
+  .bento-col-8, .bento-col-4, .bento-col-6 {
+    grid-column: span 12 / span 12;
+  }
+}
+
+.card-precision {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: 0 4px 20px -2px rgba(11, 30, 61, 0.05);
+  padding: 2rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-precision:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -8px rgba(11, 30, 61, 0.12);
+  border-color: rgba(0, 82, 255, 0.3);
+}
+
+.card-featured {
+  background: linear-gradient(135deg, #0B1E3D 0%, #162E58 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-featured:hover {
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 20px 40px -10px rgba(0, 82, 255, 0.25);
+}
+
+/* ==========================================================================
+   TELEMETRY GLASS CARD (Hero Live Preview)
+   ========================================================================== */
+.telemetry-card {
+  background: rgba(11, 30, 61, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  color: #ffffff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #10B981;
+  position: relative;
+  display: inline-block;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background-color: rgba(16, 185, 129, 0.4);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ==========================================================================
+   CLIENT LOGO STRIP (TRUST SECTION)
+   ========================================================================== */
+.client-logo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.client-logo-item {
+  filter: grayscale(100%) opacity(0.6);
+  transition: all 0.3s ease;
+}
+
+.client-logo-item:hover {
+  filter: grayscale(0%) opacity(1);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SVG WORLD MAP & ANIMATED ROUTES
+   ========================================================================== */
+.route-line {
+  stroke-dasharray: 8 6;
+  animation: dash 20s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+/* ==========================================================================
+   MODAL DIALOG (Privacy Policy & Terms of Service)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 30, 61, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-window {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  max-width: 720px;
+  width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-border-light);
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-backdrop.is-open .modal-window {
+  transform: scale(1);
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  color: var(--color-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-border-light);
+  display: flex;
+  justify-content: flex-end;
+}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.connectclc.com/sitemap.xml
+Sitemap: https://keerthana-k-b.github.io/Connect_logistics_web/sitemap.xml

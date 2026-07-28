@@ -5,44 +5,40 @@
    ========================================================================== */
 
 /* Font Imports */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  /* Brand Palette (Copper Accent + Deep Charcoal + Warm Slate) */
-  --color-primary: #C96A2B;
-  --color-primary-hover: #B85000;
+  /* Precision Enterprise Brand Palette */
+  --color-primary: #0B1E3D;               /* Deep Navy / Ink */
+  --color-primary-light: #162E58;         /* Medium Navy */
+  --color-primary-hover: #07142A;         /* Darker Ink */
   --color-on-primary: #ffffff;
-  --color-primary-container: #C96A2B;
-  --color-on-primary-container: #ffffff;
-  --color-primary-fixed: #fde8db;
   
-  --color-charcoal: #1F2937;
-  --color-charcoal-deep: #0F172A;
-  --color-warm-slate: #475569;
+  --color-accent-blue: #0052FF;           /* Electric Signal Blue */
+  --color-accent-blue-hover: #0040CC;
+  --color-accent-amber: #E06A26;          /* Sparing CTA Amber */
+  --color-accent-amber-hover: #C85918;
 
   /* Neutral Surface Palette */
-  --color-background: #FAFAF8;
-  --color-on-background: #1F2937;
-  --color-surface: #F4F5F7;
-  --color-on-surface: #1E293B;
-  --color-on-surface-variant: #475569;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #F4F5F7;
-  --color-surface-container: #E5E7EB;
-  --color-surface-container-high: #D1D5DB;
-  --color-surface-alt: #F8F7F4;
-
-  /* Borders & Outlines */
-  --color-border-light: #E5E7EB;
+  --color-background: #F8F9FA;            /* Warm Off-white */
+  --color-on-background: #0F172A;
+  --color-surface: #FFFFFF;               /* Elevated Card Surface */
+  --color-on-surface: #0F172A;            /* High Contrast Text */
+  --color-on-surface-variant: #475569;    /* Muted Slate Text */
+  --color-surface-alt: #F1F5F9;           /* Section BG Alt */
+  --color-surface-container-low: #F8F9FA;
+  --color-surface-container: #E2E8F0;
+  
+  /* Borders & Shadows */
+  --color-border-light: #E2E8F0;
   --color-outline: #94A3B8;
-  --color-outline-variant: #CBD5E1;
   --color-text-secondary: #475569;
 
   /* Typography Families */
-  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Spacing Scale */
+  /* Spacing Scale (8pt grid) */
   --spacing-base: 4px;
   --spacing-stack-sm: 8px;
   --spacing-stack-md: 16px;
@@ -52,17 +48,17 @@
   --spacing-margin-desktop: 64px;
   --container-max: 1280px;
 
-  /* Border Radii */
-  --radius-sm: 0.25rem;
-  --radius-default: 0.5rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1.0rem;
+  /* Border Radii (12-16px system) */
+  --radius-sm: 6px;
+  --radius-default: 12px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
   /* Navbar */
-  --navbar-bg-top: rgba(15, 23, 42, 0.82);
-  --navbar-bg-scrolled: rgba(15, 23, 42, 0.96);
+  --navbar-bg-top: rgba(11, 30, 61, 0.85);
+  --navbar-bg-scrolled: rgba(11, 30, 61, 0.96);
   --navbar-height: 80px;
   --navbar-height-shrunk: 64px;
 }
