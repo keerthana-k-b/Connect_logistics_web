@@ -37,6 +37,40 @@
   /* Typography Families */
   --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Core Brand Color Utility Classes */
+.bg-primary {
+  background-color: #0B1E3D !important;
+  color: #FFFFFF;
+}
+
+.bg-primary-hover:hover {
+  background-color: #07142A !important;
+}
+
+.bg-primary-light {
+  background-color: #162E58 !important;
+}
+
+.text-primary {
+  color: #0B1E3D !important;
+}
+
+.bg-accent-amber,
+.bg-amber {
+  background-color: #D95300 !important;
+  color: #FFFFFF !important;
+}
+
+.bg-accent-amber:hover,
+.bg-amber:hover {
+  background-color: #B84400 !important;
+}
+
+.text-accent-amber {
+  color: #D95300 !important;
+}
 
   /* Spacing Scale (8pt grid) */
   --spacing-base: 4px;

@@ -9,20 +9,9 @@ function initAnimations() {
   // ─── 1. HERO ENTRANCE ───────────────────────────────────────────────
   const heroElements = document.querySelectorAll('#hero .hero-stagger, .page-hero-section .hero-stagger');
   if (heroElements.length) {
-    heroElements.forEach((el, index) => {
-      if (reducedMotion) {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-        return;
-      }
-      // Apply entrance animation
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-      el.style.transition = `opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)`;
-      setTimeout(() => {
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-      }, 100 + index * 120);
+    heroElements.forEach((el) => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
     });
   }
 
@@ -31,10 +20,12 @@ function initAnimations() {
     '.reveal-on-scroll, .card-precision, .bento-col-4, .bento-col-6, .bento-col-8, .stat-card'
   );
 
-  if (revealTargets.length && 'IntersectionObserver' in window && !reducedMotion) {
-    // Enable JS reveal styling only after verifying browser capability
-    document.documentElement.classList.add('js-reveal');
+  revealTargets.forEach(el => {
+    el.style.opacity = '1';
+    el.style.visibility = 'visible';
+  });
 
+  if (revealTargets.length && 'IntersectionObserver' in window && !reducedMotion) {
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -47,37 +38,9 @@ function initAnimations() {
       rootMargin: '0px 0px 50px 0px'
     });
 
-    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-    revealTargets.forEach((el, index) => {
-      const rect = el.getBoundingClientRect();
-      // If already in or near initial viewport, reveal immediately
-      if (rect.top < windowHeight - 20) {
-        el.classList.add('is-visible');
-      } else {
-        // Apply staggered transition delay for stacked elements below fold
-        const delay = (index % 4) * 0.08;
-        el.style.transitionDelay = `${delay}s`;
-        revealObserver.observe(el);
-      }
-    });
-
-    // Mandatory Fail-Safe: After 1.2s, force reveal on any unobserved target
-    setTimeout(() => {
-      revealTargets.forEach(el => {
-        if (!el.classList.contains('is-visible')) {
-          el.classList.add('is-visible');
-        }
-      });
-    }, 1200);
-
+    revealTargets.forEach(el => revealObserver.observe(el));
   } else {
-    // Fallback: Ensure everything is immediately visible if observer unavailable or reduced-motion
-    revealTargets.forEach(el => {
-      el.classList.add('is-visible');
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
+    revealTargets.forEach(el => el.classList.add('is-visible'));
   }
 
   // ─── 3. STAT COUNTER COUNT-UP ──────────────────────────────────────

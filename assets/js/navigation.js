@@ -66,6 +66,20 @@ function initNavigation() {
     mobileMenu.classList.add('is-active');
     if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+
+    // Highlight active page link inside drawer
+    const currentPath = window.location.pathname.toLowerCase();
+    const links = mobileMenu.querySelectorAll('a.drawer-link, a.drawer-sub-link');
+    links.forEach(l => {
+      const href = l.getAttribute('href');
+      if (href) {
+        const cleanHref = href.replace('../', '').toLowerCase();
+        if (cleanHref !== '#' && cleanHref !== '' && currentPath.endsWith(cleanHref)) {
+          l.classList.add('is-active');
+        }
+      }
+    });
+
     staggerDrawerLinks();
   };
 

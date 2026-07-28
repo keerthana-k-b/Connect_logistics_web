@@ -39,27 +39,31 @@
   box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.05);
 }
 
-/* Fail-Safe Scroll Reveal Rules
-   Default state: 100% VISIBLE (Guarantees content is readable if JS fails or file:// protocol restrictions apply).
-   Progressive Enhancement: html.js-reveal class is added dynamically by JS when IntersectionObserver initializes. */
+/* Fail-Safe Visibility Guarantees: Default state is 100% visible across all devices & conditions */
 .reveal-on-scroll,
 .hero-stagger,
 .card-enterprise,
 .stat-card,
 .card-precision {
-  opacity: 1;
-  transform: none;
-}
-
-html.js-reveal .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html.js-reveal .reveal-on-scroll.is-visible {
   opacity: 1 !important;
-  transform: translateY(0) !important;
+  visibility: visible !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll.is-visible {
+    animation: microFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes microFadeUp {
+  0% {
+    opacity: 0.9;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Color Helper Utilities */

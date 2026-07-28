@@ -59,36 +59,174 @@
       <a class="btn-nav-track hidden md:inline-flex" href="../tracking.html">
         <i data-lucide="search" class="w-4 h-4"></i> Track Cargo
       </a>
-      <a class="btn-nav-amber hidden sm:inline-flex" href="../request-quote.html">Request Quote</a>
-      <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open Navigation Menu" class="lg:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 transition-colors border-none bg-transparent cursor-pointer" id="mobile-menu-toggle">
+      <a class="btn-amber hidden sm:inline-flex" href="../request-quote.html">Request Quote</a>
+      <button aria-expanded="false" aria-label="Toggle Mobile Navigation" class="lg:hidden p-2 text-white hover:text-amber-400" id="mobile-menu-toggle">
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
     </div>
   </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+    <div class="drawer-header">
+      <div class="flex items-center gap-2">
+        <img alt="Connect Logistics Logo Mark" class="w-8 h-8 object-contain" height="32" src="../assets/images/logos/connect-globe-icon.svg" width="32"/>
+        <span class="font-heading font-extrabold text-base text-white">CONNECT <span class="text-emerald-400">LOGISTICS</span></span>
+      </div>
+      <button aria-label="Close Navigation Menu" class="drawer-close-btn text-white p-2" id="mobile-menu-close"><i data-lucide="x" class="w-6 h-6"></i></button>
+    </div>
+    <div class="drawer-nav-body">
+      <div class="drawer-nav-item"><a class="drawer-link" href="../index.html"><i data-lucide="home" class="w-5 h-5 text-sky-400"></i> Home</a></div>
+      <div class="drawer-nav-item"><a class="drawer-link is-active" href="../services.html"><i data-lucide="package" class="w-5 h-5 text-sky-400"></i> Services</a></div>
+      <div class="drawer-nav-item"><a class="drawer-link" href="../industries.html"><i data-lucide="factory" class="w-5 h-5 text-slate-300"></i> Industries</a></div>
+      <div class="drawer-nav-item"><a class="drawer-link" href="../global-network.html"><i data-lucide="globe" class="w-5 h-5 text-slate-300"></i> Global Network</a></div>
+      <div class="drawer-nav-item"><a class="drawer-link" href="../tracking.html"><i data-lucide="search" class="w-5 h-5 text-slate-300"></i> Tracking Portal</a></div>
+      <div class="drawer-nav-item pt-4">
+        <a class="btn-amber w-full justify-center" href="../request-quote.html">Request Free Quote</a>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main id="main-content">
-<section class="relative py-20 bg-primary text-white text-center">
-  <div class="max-w-container-max mx-auto px-margin-desktop">
-    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-blue/20 text-accent-blue font-semibold text-xs tracking-wider uppercase mb-4">
+<!-- Hero Section -->
+<section class="page-hero-section" style="background-image: url('../assets/images/services/air-freight.webp?v=2');">
+  <div class="max-w-container-max mx-auto px-margin-desktop text-center">
+    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold text-xs tracking-wider uppercase mb-4 border border-emerald-500/30">
       <i data-lucide="plane" class="w-4 h-4"></i> Express Aviation Freight
     </span>
     <h1 class="font-heading text-4xl sm:text-5xl font-extrabold text-white mb-4">Air Freight Cargo Solutions</h1>
-    <p class="font-body text-slate-200 text-lg max-w-xl mx-auto">High-velocity global air charter, scheduled flight space, and temperature-sensitive pharmaceutical transit.</p>
+    <p class="font-body text-slate-200 text-lg max-w-xl mx-auto">High-velocity global air charter, scheduled flight capacity, and temperature-sensitive aviation transit out of DXB &amp; DWC hubs.</p>
   </div>
 </section>
 
-<section class="py-20 max-w-container-max mx-auto px-margin-desktop">
+<!-- Section 1: Overview Spotlight -->
+<section class="py-16 lg:py-20 max-w-container-max mx-auto px-margin-desktop">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
     <div class="space-y-6">
-      <h2 class="font-heading text-3xl font-bold text-primary">Dubai Aviation Hub Connectivity</h2>
+      <span class="text-sky-600 font-bold text-xs uppercase tracking-widest block">Aviation Hub Hubspot</span>
+      <h2 class="font-heading text-3xl font-extrabold text-primary">Dubai Aviation Hub Connectivity</h2>
       <p class="text-slate-700 text-base leading-relaxed font-medium">
-        Connecting Dubai International (DXB) and Al Maktoum International (DWC) to over 150 airport hubs globally. We offer priority express air cargo, Next-Flight-Out (NFO) service, and GDP-certified cold chain handling.
+        Connecting Dubai International (DXB) and Al Maktoum International (DWC) to over 150 airport hubs globally. We offer priority express air cargo, Next-Flight-Out (NFO) service, dedicated aircraft charters, and GDP-certified cold chain handling.
       </p>
-      <a class="btn-nav-amber py-3 px-6 rounded-xl inline-block text-sm font-bold" href="../request-quote.html">Get Air Freight Quote</a>
+      <div class="pt-2 flex flex-wrap gap-4">
+        <a class="btn-amber" href="../request-quote.html">Get Air Freight Quote</a>
+        <a class="btn-secondary text-slate-800 border-slate-300 hover:bg-slate-100" href="../tracking.html">Track AWB Shipment</a>
+      </div>
     </div>
     <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200">
       <img alt="Air Freight aircraft loading" class="w-full h-auto object-cover" height="600" loading="lazy" src="../assets/images/services/air-freight.webp?v=2" width="800"/>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Key Capabilities & Features -->
+<section class="py-16 bg-slate-50 border-y border-slate-200">
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <div class="text-center mb-12">
+      <span class="text-sky-600 font-bold text-xs uppercase tracking-widest block mb-2">Aviation Capabilities</span>
+      <h2 class="font-heading text-3xl font-bold text-primary">Express Air Cargo Services</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div class="w-12 h-12 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center font-bold">
+          <i data-lucide="zap" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-heading text-lg font-bold text-primary">Next-Flight-Out (NFO)</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Emergency time-critical delivery guaranteed on the immediate next scheduled commercial departure.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div class="w-12 h-12 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-heading text-lg font-bold text-primary">GDP Cold-Chain Air</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Envirotainer &amp; passive thermal box insulation for temperature-controlled pharmaceutical shipments.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div class="w-12 h-12 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center font-bold">
+          <i data-lucide="plane" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-heading text-lg font-bold text-primary">Full &amp; Part Aircraft Charter</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Dedicated freighter aircraft allocation for heavy machinery, automotive components, and urgent project cargo.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div class="w-12 h-12 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+          <i data-lucide="file-text" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-heading text-lg font-bold text-primary">Airport Customs Express</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">Pre-arrival customs clearance at DXB and DWC cargo terminals for rapid apron-to-truck transfer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 4-Step Process Timeline -->
+<section class="py-16 lg:py-20 max-w-container-max mx-auto px-margin-desktop">
+  <div class="text-center mb-12">
+    <span class="text-sky-600 font-bold text-xs uppercase tracking-widest block mb-2">Aviation Workflow</span>
+    <h2 class="font-heading text-3xl font-bold text-primary">Air Freight Process</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="p-6 bg-white rounded-xl border border-slate-200">
+      <div class="text-sky-600 font-extrabold text-2xl mb-2">01</div>
+      <h4 class="font-heading font-bold text-base text-primary mb-2">Pickup &amp; Security Screening</h4>
+      <p class="text-slate-600 text-sm">Express origin dispatch, palletization, X-ray security scanning, and ULD build-up.</p>
+    </div>
+
+    <div class="p-6 bg-white rounded-xl border border-slate-200">
+      <div class="text-sky-600 font-extrabold text-2xl mb-2">02</div>
+      <h4 class="font-heading font-bold text-base text-primary mb-2">Airway Bill &amp; Manifest</h4>
+      <p class="text-slate-600 text-sm">Automated AWB issuance, DG declaration, and airline space lock confirmation.</p>
+    </div>
+
+    <div class="p-6 bg-white rounded-xl border border-slate-200">
+      <div class="text-sky-600 font-extrabold text-2xl mb-2">03</div>
+      <h4 class="font-heading font-bold text-base text-primary mb-2">Direct Flight Transit</h4>
+      <p class="text-slate-600 text-sm">High-speed air transit with live GPS telematics and flight telemetry monitoring.</p>
+    </div>
+
+    <div class="p-6 bg-white rounded-xl border border-slate-200">
+      <div class="text-sky-600 font-extrabold text-2xl mb-2">04</div>
+      <h4 class="font-heading font-bold text-base text-primary mb-2">Airport Clearance &amp; Delivery</h4>
+      <p class="text-slate-600 text-sm">Accelerated customs release, apron transfer, and express last-mile delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Performance Metrics -->
+<section class="py-12 bg-primary text-white">
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="font-heading text-3xl font-extrabold text-sky-400">150+</p>
+        <p class="text-xs text-slate-200 uppercase tracking-wider mt-1 font-semibold">Global Airports Served</p>
+      </div>
+      <div>
+        <p class="font-heading text-3xl font-extrabold text-sky-400">99.8%</p>
+        <p class="text-xs text-slate-200 uppercase tracking-wider mt-1 font-semibold">Flown-As-Booked Reliability</p>
+      </div>
+      <div>
+        <p class="font-heading text-3xl font-extrabold text-amber-400">&lt; 4 Hours</p>
+        <p class="text-xs text-slate-200 uppercase tracking-wider mt-1 font-semibold">Airport Terminal Clearance</p>
+      </div>
+      <div>
+        <p class="font-heading text-3xl font-extrabold text-emerald-400">24/7</p>
+        <p class="text-xs text-slate-200 uppercase tracking-wider mt-1 font-semibold">Flight Desk Support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Closing CTA Banner -->
+<section class="py-16 bg-slate-900 text-white text-center">
+  <div class="max-w-2xl mx-auto px-margin-desktop space-y-6">
+    <h2 class="font-heading text-3xl font-extrabold">Need Express Air Freight Capacity?</h2>
+    <p class="text-slate-300 text-base">Request instant spot rates or charter availability out of DXB/DWC hubs.</p>
+    <div>
+      <a class="btn-amber px-8 py-3.5 text-base" href="../request-quote.html">Request Air Cargo Quote →</a>
     </div>
   </div>
 </section>
@@ -99,10 +237,8 @@
   <div class="flex justify-center gap-6 mt-4"><a data-modal="privacy" href="#privacy">Privacy Policy</a><a data-modal="terms" href="#terms">Terms of Service</a></div>
 </footer>
 
-<div class="modal-backdrop" id="privacy" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-window"><div class="modal-header"><h3 class="font-bold text-primary">Privacy Policy</h3><button class="modal-close"><i data-lucide="x" class="w-5 h-5 text-slate-500"></i></button></div><div class="modal-body"><p>Connect Logistics privacy policy.</p></div><div class="modal-footer"><button class="modal-close bg-primary text-white font-semibold px-5 py-2 rounded-lg text-sm">Close</button></div></div></div>
-<div class="modal-backdrop" id="terms" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-window"><div class="modal-header"><h3 class="font-bold text-primary">Terms of Service</h3><button class="modal-close"><i data-lucide="x" class="w-5 h-5 text-slate-500"></i></button></div><div class="modal-body"><p>Connect Logistics terms.</p></div><div class="modal-footer"><button class="modal-close bg-primary text-white font-semibold px-5 py-2 rounded-lg text-sm">Close</button></div></div></div>
-
 <script src="../assets/js/main.js"></script>
 <script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/animations.js"></script>
 </body>
 </html>
