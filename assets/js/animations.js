@@ -1,45 +1,40 @@
 /**
  * CONNECT LOGISTICS — ANIMATIONS MODULE (animations.js)
- * Features:
- * - Hero entrance: staggered fade+slide for .hero-stagger elements
- * - Scroll-reveal: cards AND section headings/text (.reveal-on-scroll)
- * - Stat counters: count-up animation when scrolled into view
- * - All animations use transform/opacity (GPU-accelerated, no layout jank)
- * - Respects prefers-reduced-motion (CSS handles it; JS checks too for counter)
+ * Progressive enhancement animation engine with fail-safe visibility guarantees.
  */
 
 function initAnimations() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ─── 1. HERO ENTRANCE — staggered fade+slide ───────────────────────
-  // Elements with class .hero-stagger inside #hero animate in on load.
+  // ─── 1. HERO ENTRANCE ───────────────────────────────────────────────
   const heroElements = document.querySelectorAll('#hero .hero-stagger, .page-hero-section .hero-stagger');
   if (heroElements.length) {
     heroElements.forEach((el, index) => {
       if (reducedMotion) {
-        // Instant for reduced-motion users
         el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
+        el.style.transform = 'none';
         return;
       }
+      // Apply entrance animation
       el.style.opacity = '0';
       el.style.transform = 'translateY(24px)';
       el.style.transition = `opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)`;
       setTimeout(() => {
         el.style.opacity = '1';
         el.style.transform = 'translateY(0)';
-      }, 120 + index * 130);
+      }, 100 + index * 120);
     });
   }
 
-  // ─── 2. SCROLL-REVEAL — cards + section headings ───────────────────
-  // Observed elements: .card-enterprise, .stat-card, .reveal-on-scroll
-  // Stagger is applied modulo 4 (so rows of up to 4 stagger properly).
+  // ─── 2. SCROLL REVEAL (PROGRESSIVE ENHANCEMENT) ────────────────────
   const revealTargets = document.querySelectorAll(
-    '.card-enterprise, .stat-card, .reveal-on-scroll'
+    '.reveal-on-scroll, .card-precision, .bento-col-4, .bento-col-6, .bento-col-8, .stat-card'
   );
 
   if (revealTargets.length && 'IntersectionObserver' in window && !reducedMotion) {
+    // Enable JS reveal styling only after verifying browser capability
+    document.documentElement.classList.add('js-reveal');
+
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -48,34 +43,38 @@ function initAnimations() {
         }
       });
     }, {
-      threshold: 0.10,
-      rootMargin: '0px 0px -30px 0px'
+      threshold: 0.05,
+      rootMargin: '0px 0px 50px 0px'
     });
+
+    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
 
     revealTargets.forEach((el, index) => {
-      // Initial hidden state — use inline styles so it works even without
-      // the .reveal-on-scroll CSS class being present
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(22px)';
-      // Stagger delay: each item in a row of 3-4 is offset by 0.1s
-      const delay = (index % 4) * 0.10;
-      el.style.transition = [
-        `opacity 0.60s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
-        `transform 0.60s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
-        `box-shadow 0.3s ease`,
-        `border-color 0.3s ease`,
-        `border-top-color 0.3s ease`
-      ].join(', ');
-      revealObserver.observe(el);
+      const rect = el.getBoundingClientRect();
+      // If already in or near initial viewport, reveal immediately
+      if (rect.top < windowHeight - 20) {
+        el.classList.add('is-visible');
+      } else {
+        // Apply staggered transition delay for stacked elements below fold
+        const delay = (index % 4) * 0.08;
+        el.style.transitionDelay = `${delay}s`;
+        revealObserver.observe(el);
+      }
     });
 
-    // When is-visible is added, reset to natural state
-    const style = document.createElement('style');
-    style.textContent = `.is-visible { opacity: 1 !important; transform: translateY(0) !important; }`;
-    document.head.appendChild(style);
-  } else if (reducedMotion) {
-    // Instant visibility for reduced-motion
+    // Mandatory Fail-Safe: After 1.2s, force reveal on any unobserved target
+    setTimeout(() => {
+      revealTargets.forEach(el => {
+        if (!el.classList.contains('is-visible')) {
+          el.classList.add('is-visible');
+        }
+      });
+    }, 1200);
+
+  } else {
+    // Fallback: Ensure everything is immediately visible if observer unavailable or reduced-motion
     revealTargets.forEach(el => {
+      el.classList.add('is-visible');
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
@@ -98,48 +97,30 @@ function initAnimations() {
             return;
           }
 
-          let current = 0;
-          const duration = 1400; // ms
-          const steps = 40;
-          const stepTime = Math.floor(duration / steps);
-          const increment = Math.max(1, Math.ceil(endVal / steps));
+          let startTime = null;
+          const duration = 1600;
 
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= endVal) {
-              current = endVal;
-              clearInterval(timer);
+          const step = (timestamp) => {
+            if (!startTime) startTime = timestamp;
+            const progress = Math.min((timestamp - startTime) / duration, 1);
+            // Ease out quad
+            const easeProgress = 1 - (1 - progress) * (1 - progress);
+            const currentVal = Math.floor(easeProgress * endVal);
+            target.textContent = prefix + currentVal.toLocaleString() + suffix;
+
+            if (progress < 1) {
+              window.requestAnimationFrame(step);
+            } else {
+              target.textContent = prefix + endVal.toLocaleString() + suffix;
             }
-            target.textContent = prefix + current.toLocaleString() + suffix;
-          }, stepTime);
+          };
 
+          window.requestAnimationFrame(step);
           obs.unobserve(target);
         }
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.2 });
 
     counters.forEach(c => counterObserver.observe(c));
-  }
-
-  // ─── 4. SECTION HEADING REVEALS ────────────────────────────────────
-  // Elements with .reveal-section-heading get a gentle upward slide reveal
-  const sectionHeadings = document.querySelectorAll('.reveal-section-heading');
-  if (sectionHeadings.length && 'IntersectionObserver' in window && !reducedMotion) {
-    const headingObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    sectionHeadings.forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(16px)';
-      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
-      headingObserver.observe(el);
-    });
   }
 }

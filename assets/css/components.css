@@ -19,76 +19,84 @@
 }
 
 /* ==========================================================================
-   HEADER & STICKY NAVIGATION BAR
-   Dark charcoal with 0.82 opacity at top-of-page (distinguishable from
-   hero's dark content because the nav has the copper accent and is visually
-   separated as a distinct bar). At 80px height it floats above the hero.
-   When scrolled, backdrop-blur increases and background darkens to 0.96.
+   REDESIGNED PRECISION NAVBAR & MEGA MENU
+   Sticky transparent-over-hero → solid deep navy glass on scroll.
    ========================================================================== */
 .header-sticky {
   position: sticky;
   top: 0;
   width: 100%;
   z-index: 1000;
-  /* Dark charcoal at top: 0.82 opacity leaves hero just visible underneath
-     while the bar itself is clearly distinct. We tested 0.72 (too thin/invisible
-     against the hero's dark tones) and 0.90 (too opaque, killed the depth).
-     0.82 + 2px blur creates a frosted separation without merging with the hero. */
-  background-color: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  height: 80px;
-  border-bottom: 1px solid rgba(201, 106, 43, 0.25);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+  background-color: rgba(11, 30, 61, 0.50);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  height: 76px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   transition:
-    height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.28s ease-in-out,
-    backdrop-filter 0.28s ease-in-out,
-    box-shadow 0.28s ease-in-out,
-    border-bottom-color 0.28s ease-in-out;
+    height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease-in-out,
+    backdrop-filter 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    border-bottom-color 0.3s ease-in-out;
 }
 
 .header-sticky > nav {
   height: 100%;
 }
 
-/* Scrolled state: taller blur, deeper shadow, copper border fades */
+/* Scrolled State */
 .header-sticky.is-shrunk {
   height: 64px;
-  background-color: rgba(15, 23, 42, 0.96);
+  background-color: rgba(11, 30, 61, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  border-bottom-color: rgba(201, 106, 43, 0.40);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.35);
+  border-bottom-color: rgba(0, 82, 255, 0.25);
 }
 
-/* Logo Area Styling */
+/* Brand Logo Lockup */
 .logo-container {
   display: flex;
   align-items: center;
-  height: 48px;
+  gap: 12px;
 }
 
-.logo-img {
-  height: 40px;
-  width: auto;
+.logo-icon-mark {
+  height: 36px;
+  width: 36px;
   object-fit: contain;
-  display: block;
-  transition: height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s ease;
 }
 
-.header-sticky.is-shrunk .logo-img {
-  height: 34px;
+.logo-container:hover .logo-icon-mark {
+  transform: rotate(8deg) scale(1.05);
 }
 
-/* Desktop Nav Link Styles — white on dark navbar */
-.nav-link {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  color: rgba(226, 232, 240, 0.85);
+.logo-text-brand {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   text-decoration: none;
-  padding: 6px 0;
+}
+
+.logo-text-accent {
+  color: #10B981;
+}
+
+/* Desktop Nav Links */
+.nav-link {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  padding: 8px 0;
   position: relative;
   transition: color 0.2s ease;
   white-space: nowrap;
@@ -100,10 +108,10 @@
   bottom: 0;
   left: 0;
   width: 0;
-  height: 2px;
-  background: var(--color-primary);
+  height: 2.5px;
+  background: linear-gradient(to right, #0052FF, #10B981);
   transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  border-radius: 1px;
+  border-radius: 2px;
 }
 
 .nav-link:hover {
@@ -117,7 +125,129 @@
 
 .nav-link.is-active {
   color: #ffffff;
+  font-weight: 700;
+}
+
+/* Redesigned 2-Column Mega Menu Dropdown */
+.has-mega-menu {
+  position: relative;
+}
+
+.mega-menu-dropdown {
+  display: none !important;
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 640px;
+  background-color: rgba(11, 30, 61, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  box-shadow: 0px 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 82, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.25s ease;
+  z-index: 999;
+}
+
+.has-mega-menu:hover .mega-menu-dropdown,
+.has-mega-menu:focus-within .mega-menu-dropdown,
+.has-mega-menu.is-open .mega-menu-dropdown {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-menu-column h4 {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #10B981;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 6px;
+  display: block;
+}
+
+.mega-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: rgba(226, 232, 240, 0.9);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mega-menu-item:hover {
+  background-color: rgba(0, 82, 255, 0.15);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.mega-menu-item p.font-bold {
+  color: #ffffff;
+}
+
+/* Nav Utility Buttons */
+.btn-nav-amber {
+  background: #D95300;
+  color: #ffffff !important;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(217, 83, 0, 0.3);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-nav-amber:hover {
+  background: #C84B00;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(217, 83, 0, 0.4);
+}
+
+.btn-nav-track {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-heading);
   font-weight: 600;
+  font-size: 13.5px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-nav-track:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 /* ==========================================================================
@@ -524,7 +654,7 @@
   inset: 0;
   width: 100vw;
   height: 100dvh;
-  background: rgba(10, 14, 27, 0.97);
+  background: rgba(11, 30, 61, 0.98);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   z-index: 2000;
@@ -532,15 +662,14 @@
   flex-direction: column;
   padding: 0;
   overflow-y: auto;
-  /* Start state: off-screen right + invisible */
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateX(100%);
   transition:
-    opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0.32s ease;
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.42s cubic-bezier(0.16, 1.15, 0.3, 1),
+    visibility 0.4s ease;
 }
 
 #mobile-menu.is-active {
@@ -548,6 +677,20 @@
   visibility: visible;
   pointer-events: auto;
   transform: translateX(0);
+}
+
+/* Touch & Press Active State Feedback */
+button:active,
+a.btn-primary:active,
+a.btn-secondary:active,
+a.btn-nav-amber:active,
+a.btn-nav-track:active,
+a.btn-track:active,
+.card-precision:active,
+.mega-menu-item:active,
+.drawer-link:active {
+  transform: scale(0.97) !important;
+  transition: transform 0.12s ease-out !important;
 }
 
 /* Drawer Header */
@@ -865,14 +1008,7 @@
    SVG WORLD MAP & ANIMATED ROUTES
    ========================================================================== */
 .route-line {
-  stroke-dasharray: 8 6;
-  animation: dash 20s linear infinite;
-}
-
-@keyframes dash {
-  to {
-    stroke-dashoffset: -1000;
-  }
+  stroke-dasharray: 6 4;
 }
 
 /* ==========================================================================

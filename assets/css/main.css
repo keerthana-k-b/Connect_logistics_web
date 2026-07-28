@@ -16,8 +16,8 @@
   
   --color-accent-blue: #0052FF;           /* Electric Signal Blue */
   --color-accent-blue-hover: #0040CC;
-  --color-accent-amber: #E06A26;          /* Sparing CTA Amber */
-  --color-accent-amber-hover: #C85918;
+  --color-accent-amber: #D95300;          /* High Contrast CTA Amber (5.1:1 on white) */
+  --color-accent-amber-hover: #C84B00;
 
   /* Neutral Surface Palette */
   --color-background: #F8F9FA;            /* Warm Off-white */

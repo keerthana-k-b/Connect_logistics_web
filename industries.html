@@ -10,6 +10,7 @@
 
 <!-- Favicon Infrastructure -->
 <link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="assets/images/logos/connect-globe-icon.svg" rel="icon" type="image/svg+xml"/>
 <link href="favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
@@ -43,16 +44,16 @@
 
 <!-- Top Utility Bar -->
 <div class="top-bar-utility hidden md:block">
-  <div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center text-xs">
+  <div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center text-xs text-slate-200">
     <div class="flex gap-6 items-center">
       <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-accent-blue"></i> Deira, Dubai, UAE</span>
       <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-accent-blue"></i> Mon-Sat: 08:00 - 18:00 GST</span>
-      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent-blue"></i> Established 2011</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i> Established 2011</span>
     </div>
     <div class="flex gap-6 items-center">
-      <a class="hover:text-white transition-colors" href="global-network.html">Global Network</a>
-      <a class="hover:text-white transition-colors" href="tracking.html">Tracking Portal</a>
-      <a class="text-accent-amber font-semibold hover:underline" href="request-quote.html">Request Quote →</a>
+      <a class="hover:text-white transition-colors text-slate-200" href="global-network.html">Global Network</a>
+      <a class="hover:text-white transition-colors text-slate-200" href="tracking.html">Tracking Portal</a>
+      <a class="text-amber-400 font-bold hover:underline" href="request-quote.html">Request Quote →</a>
     </div>
   </div>
 </div>
@@ -61,8 +62,9 @@
 <header class="header-sticky">
   <nav aria-label="Main Navigation" class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto w-full h-full">
     <div class="logo-container">
-      <a class="flex items-center gap-2" href="index.html">
-        <img alt="Connect Logistics Logo" class="logo-img" height="40" src="assets/images/logos/connect-logistics-white.png" width="180"/>
+      <a class="logo-text-brand" href="index.html">
+        <img alt="Connect Logistics Globe Mark" class="logo-icon-mark" height="36" src="assets/images/logos/connect-globe-icon.svg" width="36"/>
+        <span>CONNECT <span class="logo-text-accent">LOGISTICS</span></span>
       </a>
     </div>
 
@@ -77,7 +79,10 @@
     </div>
 
     <div class="flex items-center gap-3">
-      <a class="btn-primary bg-accent-amber hover:bg-accent-amber/90 text-white font-semibold px-5 py-2.5 rounded-xl text-sm hidden sm:inline-flex" href="request-quote.html">Request Quote</a>
+      <a class="btn-nav-track hidden md:inline-flex" href="tracking.html">
+        <i data-lucide="search" class="w-4 h-4"></i> Track Cargo
+      </a>
+      <a class="btn-nav-amber hidden sm:inline-flex" href="request-quote.html">Request Quote</a>
       <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open Navigation Menu" class="lg:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 transition-colors border-none bg-transparent cursor-pointer" id="mobile-menu-toggle">
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
@@ -87,20 +92,23 @@
   <!-- Mobile Drawer -->
   <div id="mobile-menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
     <div class="drawer-header">
-      <img alt="Connect Logistics Logo" class="h-8 w-auto" height="32" src="assets/images/logos/connect-logistics-white.png" width="140"/>
+      <div class="flex items-center gap-2">
+        <img alt="Connect Logistics Logo Mark" class="w-8 h-8 object-contain" height="32" src="assets/images/logos/connect-globe-icon.svg" width="32"/>
+        <span class="font-heading font-extrabold text-base text-white">CONNECT <span class="text-emerald-400">LOGISTICS</span></span>
+      </div>
       <button aria-label="Close Navigation Menu" class="drawer-close-btn" id="mobile-menu-close">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
     <div class="drawer-nav-body">
       <div class="drawer-nav-item"><a class="drawer-link" href="index.html"><i data-lucide="home" class="w-5 h-5 text-accent-blue"></i> Home</a></div>
-      <div class="drawer-nav-item"><a class="drawer-link" href="services.html"><i data-lucide="package" class="w-5 h-5 text-slate-400"></i> Services</a></div>
+      <div class="drawer-nav-item"><a class="drawer-link" href="services.html"><i data-lucide="package" class="w-5 h-5 text-slate-300"></i> Services</a></div>
       <div class="drawer-nav-item"><a class="drawer-link drawer-link-active" href="industries.html"><i data-lucide="factory" class="w-5 h-5 text-accent-blue"></i> Industries</a></div>
-      <div class="drawer-nav-item"><a class="drawer-link" href="global-network.html"><i data-lucide="globe" class="w-5 h-5 text-slate-400"></i> Global Network</a></div>
-      <div class="drawer-nav-item"><a class="drawer-link" href="tracking.html"><i data-lucide="search" class="w-5 h-5 text-slate-400"></i> Tracking Portal</a></div>
+      <div class="drawer-nav-item"><a class="drawer-link" href="global-network.html"><i data-lucide="globe" class="w-5 h-5 text-slate-300"></i> Global Network</a></div>
+      <div class="drawer-nav-item"><a class="drawer-link" href="tracking.html"><i data-lucide="search" class="w-5 h-5 text-slate-300"></i> Tracking Portal</a></div>
     </div>
     <div class="drawer-cta-section">
-      <a class="btn-primary w-full justify-center py-3 text-base bg-accent-amber text-white font-bold rounded-xl" href="request-quote.html">
+      <a class="btn-nav-amber w-full justify-center py-3.5 text-base rounded-xl" href="request-quote.html">
         Request Free Quote <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
       </a>
     </div>
@@ -108,7 +116,6 @@
 </header>
 
 <main id="main-content">
-<!-- HERO -->
 <section class="relative py-20 bg-primary text-white overflow-hidden">
   <div class="absolute inset-0 opacity-40">
     <img alt="Industries Background" class="w-full h-full object-cover" height="600" fetchpriority="high" src="assets/images/hero/industries-hero.webp" width="1920"/>
@@ -119,17 +126,16 @@
       <i data-lucide="factory" class="w-4 h-4"></i> Sector Solutions
     </span>
     <h1 class="font-heading text-4xl sm:text-5xl font-extrabold text-white mb-4">Industry Sector Solutions</h1>
-    <p class="font-body text-slate-300 text-lg max-w-2xl mx-auto">
+    <p class="font-body text-slate-200 text-lg max-w-2xl mx-auto">
       Tailored compliance, temperature control, and high-velocity supply chain management for complex industries.
     </p>
   </div>
 </section>
 
-<!-- BENTO GRID INDUSTRIES -->
+<!-- BENTO GRID INDUSTRIES (High Contrast Text) -->
 <section class="py-24 max-w-container-max mx-auto px-margin-desktop">
   <div class="bento-grid gap-8">
     
-    <!-- E-Commerce (Featured Col 6) -->
     <div class="bento-col-6 card-precision cursor-pointer" onclick="window.location.href='industries/ecommerce.html'">
       <div class="rounded-xl overflow-hidden aspect-[16/9] mb-6">
         <img alt="E-Commerce Logistics" class="w-full h-full object-cover" height="400" loading="lazy" src="assets/images/industries/ecommerce.webp?v=2" width="600"/>
@@ -139,12 +145,11 @@
           <div class="icon-box"><i data-lucide="shopping-cart" class="w-5 h-5"></i></div>
           <h3 class="font-heading text-2xl font-bold text-primary">E-Commerce Logistics</h3>
         </div>
-        <p class="text-slate-600 text-sm">Fulfillment center automation, parcel sorting, rapid return processing, and GCC express delivery.</p>
-        <a class="inline-flex items-center gap-1 text-accent-blue font-semibold text-sm pt-2" href="industries/ecommerce.html">Explore Sector <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <p class="text-slate-700 text-sm font-medium">Fulfillment center automation, parcel sorting, rapid return processing, and GCC express delivery.</p>
+        <a class="inline-flex items-center gap-1 text-accent-blue font-bold text-sm pt-2" href="industries/ecommerce.html">Explore Sector <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
       </div>
     </div>
 
-    <!-- Retail (Featured Col 6) -->
     <div class="bento-col-6 card-precision cursor-pointer" onclick="window.location.href='industries/retail.html'">
       <div class="rounded-xl overflow-hidden aspect-[16/9] mb-6">
         <img alt="Retail Distribution" class="w-full h-full object-cover" height="400" loading="lazy" src="assets/images/industries/retail.webp?v=2" width="600"/>
@@ -154,39 +159,36 @@
           <div class="icon-box"><i data-lucide="shopping-bag" class="w-5 h-5"></i></div>
           <h3 class="font-heading text-2xl font-bold text-primary">Retail &amp; Omnichannel</h3>
         </div>
-        <p class="text-slate-600 text-sm">Omnichannel fulfillment, store replenishment, fashion distribution, and cross-border GCC consolidation.</p>
-        <a class="inline-flex items-center gap-1 text-accent-blue font-semibold text-sm pt-2" href="industries/retail.html">Explore Sector <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <p class="text-slate-700 text-sm font-medium">Omnichannel fulfillment, store replenishment, fashion distribution, and cross-border GCC consolidation.</p>
+        <a class="inline-flex items-center gap-1 text-accent-blue font-bold text-sm pt-2" href="industries/retail.html">Explore Sector <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
       </div>
     </div>
 
-    <!-- Automotive (Col 4) -->
     <div class="bento-col-4 card-precision cursor-pointer" onclick="window.location.href='industries/automotive.html'">
       <div class="space-y-4">
         <div class="icon-box"><i data-lucide="car" class="w-6 h-6"></i></div>
         <h3 class="font-heading text-xl font-bold text-primary">Automotive</h3>
-        <p class="text-slate-600 text-sm">Just-In-Time production feeding, spare parts hubs, and EV battery transportation.</p>
+        <p class="text-slate-700 text-sm font-medium">Just-In-Time production feeding, spare parts hubs, and EV battery transportation.</p>
       </div>
-      <div class="pt-4"><a class="text-accent-blue font-semibold text-sm" href="industries/automotive.html">View Automotive →</a></div>
+      <div class="pt-4"><a class="text-accent-blue font-bold text-sm" href="industries/automotive.html">View Automotive →</a></div>
     </div>
 
-    <!-- Healthcare (Col 4) -->
     <div class="bento-col-4 card-precision cursor-pointer" onclick="window.location.href='industries/healthcare.html'">
       <div class="space-y-4">
         <div class="icon-box"><i data-lucide="activity" class="w-6 h-6"></i></div>
         <h3 class="font-heading text-xl font-bold text-primary">Healthcare &amp; Pharma</h3>
-        <p class="text-slate-600 text-sm">GDP cold-chain distribution for vaccines, pharmaceuticals, and sensitive clinical trials.</p>
+        <p class="text-slate-700 text-sm font-medium">GDP cold-chain distribution for vaccines, pharmaceuticals, and sensitive clinical trials.</p>
       </div>
-      <div class="pt-4"><a class="text-accent-blue font-semibold text-sm" href="industries/healthcare.html">View Healthcare →</a></div>
+      <div class="pt-4"><a class="text-accent-blue font-bold text-sm" href="industries/healthcare.html">View Healthcare →</a></div>
     </div>
 
-    <!-- Manufacturing & Food (Col 4) -->
     <div class="bento-col-4 card-precision cursor-pointer" onclick="window.location.href='industries/food-logistics.html'">
       <div class="space-y-4">
         <div class="icon-box"><i data-lucide="thermometer" class="w-6 h-6"></i></div>
         <h3 class="font-heading text-xl font-bold text-primary">Food &amp; Perishables</h3>
-        <p class="text-slate-600 text-sm">Refrigerated reefer cargo, food safety compliance, and cold chain distribution.</p>
+        <p class="text-slate-700 text-sm font-medium">Refrigerated reefer cargo, food safety compliance, and cold chain distribution.</p>
       </div>
-      <div class="pt-4"><a class="text-accent-blue font-semibold text-sm" href="industries/food-logistics.html">View Food Logistics →</a></div>
+      <div class="pt-4"><a class="text-accent-blue font-bold text-sm" href="industries/food-logistics.html">View Food Logistics →</a></div>
     </div>
 
   </div>
@@ -196,32 +198,35 @@
 <footer class="bg-primary text-white pt-16 pb-8 border-t border-white/10">
   <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-5 gap-10 pb-12 border-b border-white/10">
     <div class="md:col-span-2 space-y-4">
-      <img alt="Connect Logistics Logo" class="h-9 w-auto" height="36" src="assets/images/logos/connect-logistics-white.png" width="160"/>
-      <p class="text-sm text-slate-300">Connect Logistics Dubai Cargo LLC. Founded 2011 in Dubai, UAE.</p>
+      <div class="flex items-center gap-3">
+        <img alt="Connect Logistics Globe Mark" class="w-8 h-8 object-contain" height="32" src="assets/images/logos/connect-globe-icon.svg" width="32"/>
+        <span class="font-heading font-extrabold text-lg text-white">CONNECT <span class="text-emerald-400">LOGISTICS</span></span>
+      </div>
+      <p class="text-sm text-slate-200">Connect Logistics Dubai Cargo LLC. Founded 2011 in Dubai, UAE.</p>
     </div>
     <div>
-      <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-200 mb-4">Navigation</h4>
-      <ul class="space-y-2 text-sm text-slate-300">
+      <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-100 mb-4">Navigation</h4>
+      <ul class="space-y-2 text-sm text-slate-200 font-medium">
         <li><a class="hover:text-white" href="index.html">Home</a></li>
         <li><a class="hover:text-white" href="services.html">Services</a></li>
         <li><a class="hover:text-white" href="industries.html">Industries</a></li>
       </ul>
     </div>
     <div>
-      <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-200 mb-4">Sectors</h4>
-      <ul class="space-y-2 text-sm text-slate-300">
+      <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-100 mb-4">Sectors</h4>
+      <ul class="space-y-2 text-sm text-slate-200 font-medium">
         <li><a class="hover:text-white" href="industries/ecommerce.html">E-Commerce</a></li>
         <li><a class="hover:text-white" href="industries/healthcare.html">Healthcare</a></li>
         <li><a class="hover:text-white" href="industries/automotive.html">Automotive</a></li>
       </ul>
     </div>
     <div>
-      <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-200 mb-4">Contact</h4>
-      <p class="text-sm text-slate-300 mb-4">Deira, Dubai, UAE</p>
-      <a class="bg-accent-amber text-white text-xs font-bold py-2 px-4 rounded-lg inline-block" href="request-quote.html">Get Quote</a>
+      <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-100 mb-4">Contact</h4>
+      <p class="text-sm text-slate-200 mb-4">Deira, Dubai, UAE</p>
+      <a class="btn-nav-amber text-xs font-bold py-2.5 px-4 rounded-lg inline-block" href="request-quote.html">Get Quote</a>
     </div>
   </div>
-  <div class="max-w-container-max mx-auto px-margin-desktop pt-6 flex justify-between text-xs text-slate-400">
+  <div class="max-w-container-max mx-auto px-margin-desktop pt-6 flex justify-between text-xs text-slate-300 font-medium">
     <p>© 2026 Connect Logistics Dubai Cargo LLC.</p>
     <div class="flex gap-6">
       <a class="hover:text-white cursor-pointer" data-modal="privacy" href="#privacy">Privacy Policy</a>
@@ -237,9 +242,7 @@
       <h3 class="font-heading font-bold text-lg text-primary">Privacy Policy</h3>
       <button class="modal-close p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5 text-slate-500"></i></button>
     </div>
-    <div class="modal-body space-y-4">
-      <p>Connect Logistics Dubai Cargo LLC values your privacy. We collect corporate details strictly for fulfilling logistics inquiries and tracking telematics.</p>
-    </div>
+    <div class="modal-body space-y-4"><p>Connect Logistics Dubai Cargo LLC values your privacy.</p></div>
     <div class="modal-footer"><button class="modal-close bg-primary text-white font-semibold px-5 py-2 rounded-lg text-sm">Close</button></div>
   </div>
 </div>
@@ -251,9 +254,7 @@
       <h3 class="font-heading font-bold text-lg text-primary">Terms of Service</h3>
       <button class="modal-close p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5 text-slate-500"></i></button>
     </div>
-    <div class="modal-body space-y-4">
-      <p>Freight forwarding and customs clearance services are governed by Dubai Customs regulations and standard bill of lading terms.</p>
-    </div>
+    <div class="modal-body space-y-4"><p>Freight forwarding governed by Dubai Customs regulations.</p></div>
     <div class="modal-footer"><button class="modal-close bg-primary text-white font-semibold px-5 py-2 rounded-lg text-sm">Close</button></div>
   </div>
 </div>

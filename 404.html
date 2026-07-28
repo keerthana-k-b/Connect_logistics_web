@@ -4,7 +4,12 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>404 - Page Not Found | Connect Logistics Dubai</title>
+<meta content="The requested page could not be found." name="description"/>
+<meta content="noindex, follow" name="robots"/>
+
+<!-- Favicon Infrastructure -->
 <link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="assets/images/logos/connect-globe-icon.svg" rel="icon" type="image/svg+xml"/>
 <link href="favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
 <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
@@ -19,39 +24,50 @@
 <!-- Lucide Icon System -->
 <script src="https://unpkg.com/lucide@latest"></script>
 
+<!-- Central Design Tokens -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="assets/css/main.css" rel="stylesheet"/>
 <link href="assets/css/components.css" rel="stylesheet"/>
 <link href="assets/css/utilities.css" rel="stylesheet"/>
 <link href="assets/css/responsive.css" rel="stylesheet"/>
 </head>
-<body class="bg-background text-on-surface font-body-md flex flex-col min-h-screen justify-between">
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col justify-between">
 
+<!-- Header Navigation -->
 <header class="header-sticky">
-  <nav class="flex justify-between items-center px-margin-desktop h-20 max-w-container-max mx-auto w-full">
-    <a class="flex items-center gap-2" href="index.html">
-      <img alt="Connect Logistics Logo" class="logo-img" height="40" src="assets/images/logos/connect-logistics-white.png" width="180"/>
-    </a>
-    <div class="flex items-center gap-4">
-      <a class="btn-primary bg-accent-amber text-white font-semibold px-5 py-2.5 rounded-xl text-sm" href="index.html">Return Home</a>
+  <nav aria-label="Main Navigation" class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto w-full h-full">
+    <div class="logo-container">
+      <a class="logo-text-brand" href="index.html">
+        <img alt="Connect Logistics Globe Mark" class="logo-icon-mark" height="36" src="assets/images/logos/connect-globe-icon.svg" width="36"/>
+        <span>CONNECT <span class="logo-text-accent">LOGISTICS</span></span>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a class="btn-nav-amber hidden sm:inline-flex" href="index.html">Return to Home</a>
     </div>
   </nav>
 </header>
 
-<main id="main-content" class="max-w-container-max mx-auto px-margin-desktop py-24 text-center">
-  <div class="icon-box icon-box-amber w-20 h-20 mx-auto mb-6"><i data-lucide="compass" class="w-10 h-10"></i></div>
-  <h1 class="font-heading text-4xl sm:text-5xl font-extrabold text-primary mb-4">404 — Logistics Route Not Found</h1>
-  <p class="font-body text-slate-600 text-base max-w-md mx-auto mb-8">
-    The logistics page or cargo specification you are looking for has been relocated or does not exist.
-  </p>
-  <div class="flex justify-center gap-4">
-    <a class="bg-primary hover:bg-primary-hover text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all" href="index.html">Return to Home</a>
-    <a class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-6 py-3 rounded-xl text-sm transition-all" href="index.html#contact">Contact Support Desk</a>
+<main class="flex-1 flex items-center justify-center py-20 px-margin-desktop text-center">
+  <div class="max-w-md mx-auto space-y-6">
+    <div class="w-16 h-16 rounded-full bg-accent-blue/10 text-accent-blue flex items-center justify-center mx-auto">
+      <i data-lucide="compass" class="w-8 h-8"></i>
+    </div>
+    <h1 class="font-heading text-5xl font-extrabold text-primary">404</h1>
+    <h2 class="font-heading text-2xl font-bold text-slate-900">Waybill Route Not Found</h2>
+    <p class="text-slate-700 text-sm leading-relaxed font-medium">
+      The logistics route or page you requested does not exist or has been relocated to another corridor.
+    </p>
+    <div>
+      <a class="btn-nav-amber py-3 px-6 text-sm rounded-xl inline-flex items-center gap-2" href="index.html">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Homepage
+      </a>
+    </div>
   </div>
 </main>
 
-<footer class="bg-primary text-white py-8 text-center text-xs text-slate-400 border-t border-white/10">
+<footer class="bg-primary text-white py-8 text-center text-xs text-slate-300 font-medium">
   <p>© 2026 Connect Logistics Dubai Cargo LLC. All rights reserved.</p>
 </footer>
 
