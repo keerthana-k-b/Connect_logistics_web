@@ -66,17 +66,7 @@
 .stat-label-light {
   color: #E2E8F0 !important;
 }
-.top-bar-utility {
-  background-color: #07142A !important;
-  color: #CBD5E1 !important;
-  font-size: 13px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  position: relative;
-  z-index: 1001;
-}
+
 
 /* ==========================================================================
    REDESIGNED PRECISION NAVBAR & MEGA MENU
