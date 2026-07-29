@@ -3,6 +3,26 @@
  * Progressive enhancement animation engine with fail-safe visibility guarantees.
  */
 
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('enterprise-preloader');
+  const progressBar = document.getElementById('preloader-bar');
+  if (preloader && progressBar) {
+    // Animate progress bar
+    setTimeout(() => { progressBar.style.width = '100%'; }, 100);
+    
+    // Fade out preloader
+    setTimeout(() => {
+      preloader.style.opacity = '0';
+      setTimeout(() => {
+        preloader.style.display = 'none';
+        document.body.classList.remove('overflow-hidden');
+      }, 700);
+    }, 800);
+  } else {
+    document.body.classList.remove('overflow-hidden');
+  }
+});
+
 function initAnimations() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,6 +39,9 @@ function initAnimations() {
   const revealTargets = document.querySelectorAll(
     '.reveal-on-scroll, .card-precision, .bento-col-4, .bento-col-6, .bento-col-8, .stat-card'
   );
+
+  // Timeline Progress Bar
+  const timelineProgress = document.querySelector('.timeline-progress');
 
   revealTargets.forEach(el => {
     el.style.opacity = '1';
@@ -39,6 +62,18 @@ function initAnimations() {
     });
 
     revealTargets.forEach(el => revealObserver.observe(el));
+
+    if (timelineProgress) {
+      const timelineObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setTimeout(() => { timelineProgress.style.width = '100%'; }, 500);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      timelineObserver.observe(timelineProgress.parentElement);
+    }
   } else {
     revealTargets.forEach(el => el.classList.add('is-visible'));
   }

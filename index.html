@@ -60,7 +60,23 @@
 }
 </script>
 </head>
-<body class="bg-background text-on-surface font-body-md">
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Enterprise Preloader -->
+<div id="enterprise-preloader" class="fixed inset-0 z-[9999] bg-[#0B1E3D] flex flex-col items-center justify-center transition-opacity duration-700">
+  <div class="relative w-24 h-24 mb-6">
+    <div class="absolute inset-0 border-4 border-white/10 rounded-full"></div>
+    <div class="absolute inset-0 border-4 border-accent-blue rounded-full border-t-transparent animate-spin"></div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <img src="assets/images/logos/connect-globe-icon.svg" alt="Loading" class="w-10 h-10 animate-pulse" />
+    </div>
+  </div>
+  <div class="text-white font-heading font-bold tracking-widest uppercase text-sm mb-2">Connect Logistics</div>
+  <div class="w-48 h-1 bg-white/10 rounded-full overflow-hidden">
+    <div id="preloader-bar" class="h-full bg-emerald-400 w-0 transition-all duration-300"></div>
+  </div>
+  <div id="preloader-text" class="text-slate-400 text-xs font-mono mt-3">Initializing Telemetry...</div>
+</div>
+
 <!-- Accessibility Skip Link -->
 <a class="skip-link" href="#main-content" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">Skip to main content</a>
 
@@ -302,7 +318,7 @@
           Global Freight Logistics,<br/>Delivered with Precision.
         </h1>
         <p class="hero-stagger font-body text-lg text-slate-200 max-w-xl leading-relaxed">
-          End-to-end supply chain orchestration bridging East and West. Combining advanced telematics and an international network to move your enterprise cargo seamlessly.
+          Unifying complex supply chains across Eastern and Western trade corridors. We leverage predictive telematics, GDP-compliant cold chain, and a secure global network to accelerate your enterprise logistics.
         </p>
 
         <!-- Quick Tracking Search -->
@@ -310,7 +326,7 @@
           <div class="bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-white/20 flex items-center gap-2">
             <div class="flex-1 flex items-center gap-3 px-3">
               <i data-lucide="search" class="w-5 h-5 text-slate-200"></i>
-              <input class="tracking-input-hero w-full bg-transparent text-white placeholder-slate-300 border-none outline-none text-sm py-2" placeholder="Enter Shipment ID / AWB / Container #..." type="text"/>
+              <input class="tracking-input-hero w-full bg-transparent text-white placeholder-slate-300 border-none outline-none text-sm py-2" placeholder="Enter Shipment ID / AWB / Container #..." type="text" aria-label="Enter tracking number" id="tracking-input-hero"/>
             </div>
             <button class="btn-track bg-accent-amber hover:bg-accent-amber-hover text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 transition-all">
               Track Cargo
@@ -380,8 +396,29 @@
   </div>
 </section>
 
+<!-- 1.5 OPERATIONAL DASHBOARD TICKER -->
+<div class="bg-[#07142A] border-y border-white/10 py-3 overflow-hidden relative z-20">
+  <div class="flex whitespace-nowrap dashboard-ticker">
+    <div class="flex items-center gap-8 px-4 text-xs font-mono text-slate-300">
+      <span class="flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i> SYSTEM STATUS: OPTIMAL</span>
+      <span class="flex items-center gap-2"><i data-lucide="anchor" class="w-4 h-4 text-accent-blue"></i> ACTIVE VESSELS: 142</span>
+      <span class="flex items-center gap-2"><i data-lucide="plane-takeoff" class="w-4 h-4 text-accent-blue"></i> FLIGHTS IN TRANSIT: 38</span>
+      <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-accent-blue"></i> OVERLAND FLEET: 215 ACTIVE</span>
+      <span class="flex items-center gap-2"><i data-lucide="thermometer" class="w-4 h-4 text-amber-400"></i> AVG COLD CHAIN TEMP: 3.8°C</span>
+      <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i> CUSTOMS CLEARANCE AVG: 1.2 HRS</span>
+      <!-- Duplicate for infinite loop -->
+      <span class="flex items-center gap-2 ml-8"><i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i> SYSTEM STATUS: OPTIMAL</span>
+      <span class="flex items-center gap-2"><i data-lucide="anchor" class="w-4 h-4 text-accent-blue"></i> ACTIVE VESSELS: 142</span>
+      <span class="flex items-center gap-2"><i data-lucide="plane-takeoff" class="w-4 h-4 text-accent-blue"></i> FLIGHTS IN TRANSIT: 38</span>
+      <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-accent-blue"></i> OVERLAND FLEET: 215 ACTIVE</span>
+      <span class="flex items-center gap-2"><i data-lucide="thermometer" class="w-4 h-4 text-amber-400"></i> AVG COLD CHAIN TEMP: 3.8°C</span>
+      <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i> CUSTOMS CLEARANCE AVG: 1.2 HRS</span>
+    </div>
+  </div>
+</div>
+
 <!-- 2. ABOUT SECTION (#about) -->
-<section class="py-24 max-w-container-max mx-auto px-margin-desktop" id="about">
+<section class="py-24 max-w-container-max mx-auto px-margin-desktop relative" id="about">
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
     
     <div class="lg:col-span-6 space-y-6 reveal-on-scroll">
@@ -620,6 +657,67 @@
   </div>
 </section>
 
+<!-- 4.5. PROCESS TIMELINE SECTION -->
+<section class="py-24 bg-surface-alt border-t border-border-light overflow-hidden" id="process">
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <div class="mb-16 text-center reveal-section-heading">
+      <span class="text-accent-blue font-semibold text-xs uppercase tracking-widest block mb-2">Operational Workflow</span>
+      <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-primary mb-4">The Connect Logistics Journey</h2>
+      <p class="text-slate-700 max-w-2xl mx-auto text-base">End-to-end orchestration, ensuring precision at every milestone.</p>
+    </div>
+    
+    <div class="relative max-w-5xl mx-auto">
+      <!-- Horizontal Connecting Line -->
+      <div class="absolute top-[45px] left-[10%] right-[10%] h-1 bg-slate-200 hidden md:block rounded-full overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-accent-blue to-emerald-400 w-0 timeline-progress transition-all duration-[1.5s] ease-out"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+        <!-- Step 1 -->
+        <div class="timeline-step text-center group reveal-on-scroll" style="transition-delay: 100ms;">
+          <div class="w-24 h-24 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center shadow-lg group-hover:border-accent-blue transition-colors duration-300 relative z-10">
+            <i data-lucide="clipboard-check" class="w-8 h-8 text-slate-400 group-hover:text-accent-blue transition-colors"></i>
+          </div>
+          <div class="mt-6">
+            <h4 class="font-heading font-bold text-lg text-primary">1. Planning & Quote</h4>
+            <p class="text-sm text-slate-600 mt-2 px-2">Dedicated account managers analyze route optimization and cost structures.</p>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="timeline-step text-center group reveal-on-scroll" style="transition-delay: 200ms;">
+          <div class="w-24 h-24 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center shadow-lg group-hover:border-accent-blue transition-colors duration-300 relative z-10">
+            <i data-lucide="file-text" class="w-8 h-8 text-slate-400 group-hover:text-accent-blue transition-colors"></i>
+          </div>
+          <div class="mt-6">
+            <h4 class="font-heading font-bold text-lg text-primary">2. Customs Clearance</h4>
+            <p class="text-sm text-slate-600 mt-2 px-2">Pre-arrival digital declarations ensure zero-friction border crossings.</p>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="timeline-step text-center group reveal-on-scroll" style="transition-delay: 300ms;">
+          <div class="w-24 h-24 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center shadow-lg group-hover:border-accent-blue transition-colors duration-300 relative z-10">
+            <i data-lucide="globe" class="w-8 h-8 text-slate-400 group-hover:text-accent-blue transition-colors"></i>
+          </div>
+          <div class="mt-6">
+            <h4 class="font-heading font-bold text-lg text-primary">3. Global Transit</h4>
+            <p class="text-sm text-slate-600 mt-2 px-2">Multi-modal execution with 24/7 active sensor telemetry monitoring.</p>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="timeline-step text-center group reveal-on-scroll" style="transition-delay: 400ms;">
+          <div class="w-24 h-24 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center shadow-lg group-hover:border-emerald-400 transition-colors duration-300 relative z-10">
+            <i data-lucide="check-circle" class="w-8 h-8 text-slate-400 group-hover:text-emerald-500 transition-colors"></i>
+          </div>
+          <div class="mt-6">
+            <h4 class="font-heading font-bold text-lg text-primary">4. Final Delivery</h4>
+            <p class="text-sm text-slate-600 mt-2 px-2">Proof of delivery (POD) and consolidated 4PL financial auditing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 5. GLOBAL NETWORK & MAP SECTION -->
 <section class="py-20 text-white relative overflow-hidden" id="network" style="background-color: #0B1E3D;">
   <div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
@@ -642,8 +740,8 @@
         <path d="M 580 220 Q 400 120 260 160" stroke="#D95300" stroke-width="2" stroke-dasharray="4 4"/>
 
         <!-- Dubai Hub Node -->
-        <circle cx="580" cy="220" r="8" fill="#0052FF"/>
-        <circle cx="580" cy="220" r="14" fill="none" stroke="#0052FF" stroke-width="2"/>
+        <circle cx="580" cy="220" r="8" fill="#0052FF" class="hub-core"/>
+        <circle cx="580" cy="220" r="14" fill="none" stroke="#0052FF" stroke-width="2" class="animate-ping" style="transform-origin: 580px 220px; animation-duration: 2s;"/>
         <text x="595" y="225" fill="#FFFFFF" font-family="Plus Jakarta Sans" font-size="13" font-weight="bold">DUBAI HQ (DXB)</text>
 
         <!-- Destination Nodes -->
@@ -671,6 +769,88 @@
       <div class="stat-card-dark p-6 rounded-xl">
         <p class="font-heading text-3xl sm:text-4xl font-extrabold text-emerald-400 counter-val" data-suffix="/7 Operations" data-target="24">24/7 Operations</p>
         <p class="stat-label-light text-xs uppercase tracking-wider mt-2 font-semibold">Control Room Telematics</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5.3 FLEET & FACILITIES SHOWCASE -->
+<section class="py-24 bg-background" id="fleet-facilities">
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-section-heading">
+      <div>
+        <span class="text-accent-blue font-semibold text-xs uppercase tracking-widest block mb-2">Assets & Infrastructure</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-primary">Global Physical Infrastructure</h2>
+      </div>
+      <p class="text-slate-600 text-sm font-medium max-w-sm">
+        Purpose-built cold chain facilities, rapid transport fleets, and secure bonded warehouses optimized for high-value cargo.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[500px]">
+      <!-- Main Large Feature -->
+      <div class="md:col-span-8 rounded-2xl overflow-hidden relative group cursor-pointer shadow-enterprise-hover transition-all reveal-on-scroll">
+        <img src="assets/images/services/warehousing.webp?v=2" alt="Free Zone Bonded Warehouse" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B1E3D]/90 via-[#0B1E3D]/40 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-8 w-full flex justify-between items-end">
+          <div>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-lg text-xs font-bold uppercase tracking-widest backdrop-blur-md mb-3 inline-block">GDP Certified</span>
+            <h3 class="text-white font-heading text-2xl font-bold">JAFZA Bonded Fulfillment Center</h3>
+            <p class="text-slate-300 text-sm mt-2 max-w-md">1.2 million Sq Ft of temperature-controlled storage, directly linked to Dubai Customs digital gates.</p>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-accent-blue transition-colors border border-white/20">
+            <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side Stacked Features -->
+      <div class="md:col-span-4 flex flex-col gap-6">
+        <div class="flex-1 rounded-2xl overflow-hidden relative group cursor-pointer shadow-enterprise-hover transition-all reveal-on-scroll" style="transition-delay: 150ms;">
+          <img src="assets/images/services/air-freight.webp?v=2" alt="Cargo Aircraft Charter" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B1E3D]/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6">
+            <h3 class="text-white font-heading text-lg font-bold">Express Air Cargo Fleet</h3>
+            <p class="text-slate-300 text-xs mt-1">Dedicated charter capacities at DWC.</p>
+          </div>
+        </div>
+        <div class="flex-1 rounded-2xl overflow-hidden relative group cursor-pointer shadow-enterprise-hover transition-all reveal-on-scroll" style="transition-delay: 300ms;">
+          <img src="assets/images/services/road-freight.webp?v=2" alt="Overland Transport Fleet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B1E3D]/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6">
+            <h3 class="text-white font-heading text-lg font-bold">GCC Overland Transporters</h3>
+            <p class="text-slate-300 text-xs mt-1">GPS-tracked temperature-controlled trailers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5.5 ENTERPRISE CERTIFICATIONS STRIP -->
+<section class="py-12 bg-white border-b border-border-light relative z-10" id="certifications">
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-8">Accredited & Certified for Global Enterprise Operations</p>
+    <div class="flex flex-wrap justify-center items-center gap-10 md:gap-20 opacity-70 grayscale hover:grayscale-0 transition-all duration-500 reveal-on-scroll">
+      <div class="flex flex-col items-center gap-3">
+        <i data-lucide="shield" class="w-10 h-10 text-slate-800"></i>
+        <span class="text-[11px] font-extrabold text-slate-800 tracking-wider">ISO 9001:2015</span>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+        <i data-lucide="check-square" class="w-10 h-10 text-slate-800"></i>
+        <span class="text-[11px] font-extrabold text-slate-800 tracking-wider">GDP CERTIFIED</span>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+        <i data-lucide="award" class="w-10 h-10 text-slate-800"></i>
+        <span class="text-[11px] font-extrabold text-slate-800 tracking-wider">AEO OPERATOR</span>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+        <i data-lucide="anchor" class="w-10 h-10 text-slate-800"></i>
+        <span class="text-[11px] font-extrabold text-slate-800 tracking-wider">FIATA MEMBER</span>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+        <i data-lucide="plane" class="w-10 h-10 text-slate-800"></i>
+        <span class="text-[11px] font-extrabold text-slate-800 tracking-wider">IATA AGENT</span>
       </div>
     </div>
   </div>
@@ -817,6 +997,58 @@
   </div>
 </section>
 
+<!-- 7.5 FAQ SECTION -->
+<section class="py-24 bg-white" id="faq">
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5 reveal-on-scroll">
+        <span class="text-accent-blue font-semibold text-xs uppercase tracking-widest block mb-2">Knowledge Base</span>
+        <h2 class="font-heading text-3xl font-extrabold text-primary mb-4">Frequently Asked Questions</h2>
+        <p class="text-slate-700 text-base leading-relaxed mb-6">
+          Clear answers to common enterprise logistics inquiries. Need specialized information? Reach out to our Deira HQ directly.
+        </p>
+        <a class="btn-secondary" href="#contact">
+          Contact Support <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+        </a>
+      </div>
+      <div class="lg:col-span-7 reveal-on-scroll" style="transition-delay: 150ms;">
+        <div class="faq-accordion space-y-4">
+          <!-- FAQ Item 1 -->
+          <div class="faq-item border border-slate-200 rounded-xl overflow-hidden bg-slate-50 transition-colors hover:bg-white hover:border-accent-blue/30 shadow-sm">
+            <button class="faq-toggle w-full text-left px-6 py-5 flex justify-between items-center font-heading font-bold text-primary focus:outline-none" aria-expanded="false">
+              <span>What is your typical customs clearance timeframe in Dubai?</span>
+              <i data-lucide="plus" class="w-5 h-5 text-accent-blue transition-transform duration-300 faq-icon"></i>
+            </button>
+            <div class="faq-content px-6 pb-5 text-slate-700 text-sm hidden">
+              Leveraging direct digital integration with Dubai Customs, our average clearance time for compliant cargo is under 1.2 hours. We handle all pre-arrival documentation to ensure zero-friction berthing.
+            </div>
+          </div>
+          <!-- FAQ Item 2 -->
+          <div class="faq-item border border-slate-200 rounded-xl overflow-hidden bg-slate-50 transition-colors hover:bg-white hover:border-accent-blue/30 shadow-sm">
+            <button class="faq-toggle w-full text-left px-6 py-5 flex justify-between items-center font-heading font-bold text-primary focus:outline-none" aria-expanded="false">
+              <span>Do you provide temperature-controlled storage?</span>
+              <i data-lucide="plus" class="w-5 h-5 text-accent-blue transition-transform duration-300 faq-icon"></i>
+            </button>
+            <div class="faq-content px-6 pb-5 text-slate-700 text-sm hidden">
+              Yes, we operate GDP-certified cold chain facilities in UAE free zones, supporting precise temperature ranges (2°C to 8°C, and 15°C to 25°C) critical for pharmaceutical and perishable goods.
+            </div>
+          </div>
+          <!-- FAQ Item 3 -->
+          <div class="faq-item border border-slate-200 rounded-xl overflow-hidden bg-slate-50 transition-colors hover:bg-white hover:border-accent-blue/30 shadow-sm">
+            <button class="faq-toggle w-full text-left px-6 py-5 flex justify-between items-center font-heading font-bold text-primary focus:outline-none" aria-expanded="false">
+              <span>How does the 4PL Control Tower work?</span>
+              <i data-lucide="plus" class="w-5 h-5 text-accent-blue transition-transform duration-300 faq-icon"></i>
+            </button>
+            <div class="faq-content px-6 pb-5 text-slate-700 text-sm hidden">
+              Our 4PL service acts as your single logistics interface. We procure, manage, and audit multiple 3PL carriers on your behalf, providing you with a unified dashboard for tracking, invoicing, and supply chain optimization.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 8. CONTACT SECTION (#contact) -->
 <section class="py-24" id="contact">
   <div class="max-w-container-max mx-auto px-margin-desktop">
@@ -869,17 +1101,17 @@
           <h3 class="font-heading text-xl font-bold text-primary pb-3 border-b border-border-light">Send Direct Inquiry</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">Your Full Name *</label>
-              <input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:bg-white transition-all" placeholder="e.g. Sarah Jenkins" required="" type="text"/>
+              <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1" for="contact-name">Your Full Name *</label>
+              <input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:bg-white transition-all" placeholder="e.g. Sarah Jenkins" required="" type="text" id="contact-name" aria-required="true"/>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">Corporate Email *</label>
-              <input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:bg-white transition-all" placeholder="e.g. sarah@enterprise.com" required="" type="email"/>
+              <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1" for="contact-email">Corporate Email *</label>
+              <input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:bg-white transition-all" placeholder="e.g. sarah@enterprise.com" required="" type="email" id="contact-email" aria-required="true"/>
             </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">Logistics Requirement / Scope *</label>
-            <textarea class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 h-28 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:bg-white transition-all" placeholder="Describe origin, destination, cargo volume, or customs clearance requirement..." required=""></textarea>
+            <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1" for="contact-message">Logistics Requirement / Scope *</label>
+            <textarea class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-500 h-28 focus:outline-none focus:ring-2 focus:ring-accent-blue focus:bg-white transition-all" placeholder="Describe origin, destination, cargo volume, or customs clearance requirement..." required="" id="contact-message" aria-required="true"></textarea>
           </div>
           <button class="w-full bg-accent-amber hover:bg-accent-amber-hover text-white font-bold py-3.5 rounded-xl text-sm transition-all shadow-md" type="submit">
             Dispatch Inquiry to Deira Desk
@@ -998,5 +1230,6 @@
 <script src="assets/js/navigation.js"></script>
 <script src="assets/js/animations.js"></script>
 <script src="assets/js/tracking.js"></script>
+<script src="assets/js/faq.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { if (typeof initTracking === 'function') initTracking(); } catch (e) { console.error('initTracking error:', e); }
   try { if (typeof initQuoteForm === 'function') initQuoteForm(); } catch (e) { console.error('initQuoteForm error:', e); }
   try { if (typeof initModals === 'function') initModals(); } catch (e) { console.error('initModals error:', e); }
+  try { if (typeof initFAQ === 'function') initFAQ(); } catch (e) { console.error('initFAQ error:', e); }
 
   console.log('Connect Logistics Dubai Platform Initialized.');
 });

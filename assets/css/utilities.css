@@ -128,3 +128,19 @@
 .border-light-brand {
   border-color: var(--color-border-light);
 }
+
+/* Custom Animations */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.dashboard-ticker {
+  animation: marquee 45s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.dashboard-ticker:hover {
+  animation-play-state: paused;
+}
